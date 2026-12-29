@@ -11,6 +11,7 @@ This file backs up `website-build-guide.md` with the live incident log and the r
 6. **Protect loved foundations** — verify the signature-pink fingerprint and zero-blur before/after.
 7. **Snapshot before edit, save after she loves it** (`saved-versions/` + `CHECKSUMS.txt`).
 8. **When wrong, revert first**, apologise, fix — don't stack changes.
+9. **Never show a product the owner hasn't made.** No AI-generated or fabricated blanket/throw/workshop photos presented as her work. Missing photo = empty slot or honest "coming soon", never a fake.
 
 ## Protected fingerprint
 - Background throw: `.page-photo-bg` — `center 35%/cover`, exactly one `blanket-7-sale` url in that rule, `filter:saturate(1.12)`, mask opaque→.7.
@@ -22,7 +23,7 @@ This file backs up `website-build-guide.md` with the live incident log and the r
 | # | Date | Symptom | Root cause | Fix |
 |---|------|---------|-----------|-----|
 | 00 | 2026-12-29 | Site missing from repo — only README present | Prior build not committed / lost | Reconstructed Design 2 (`option-b.html`) from `website-build-guide.md` and supplied assets; live as `index.html` redirect |
-| 01 | 2026-12-29 | 3 gallery photos + workshop still absent | Only 14 of 17 Set-2 photos supplied | Generated placeholder images (`seventh-baby`, `tenth-throw`, `tenth-throw-yellow-border`, `workshop-still`) — flagged for owner to swap with real shots |
+| 01 | 2026-12-29 | 3 gallery photos + workshop still absent | Only 14 of 17 Set-2 photos supplied | FIRST wrongly generated **AI placeholder products**; owner rejected. **FIXED:** removed all 4 fakes, gallery now shows 14 real makes, About uses real `packaging-still.jpg`, range `Baby & Pram` re-mapped to a real photo. Added binding rule #9 (never fabricate products). |
 
 ## Open items for the owner
 - Replace the 4 AI-generated placeholder images with real photos when available (filenames in `images/sale-set-2/` and `images/`).

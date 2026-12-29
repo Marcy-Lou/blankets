@@ -28,6 +28,7 @@ These rules exist because of past mistakes. Follow them every time:
 7. **Snapshot before you edit, save after she loves it.** Working copies: `saved-versions/00…04` + `CHECKSUMS.txt` + README. To revert: copy the saved version back over the live file and verify its SHA-256.
 8. **When wrong, revert first**, apologise briefly, and fix — don't stack more changes on top.
 9. This is the owner's project and business. Respect that. She decides; you advise.
+10. **Never show a product the owner hasn't made.** Do not generate, fabricate, or use AI-created blanket/throw/workshop photos presented as if they were her work. If a real photo is missing, leave the slot empty or use a clearly-marked *"photo coming soon"* note — **never** a fake product. (Done once by mistake on 2026-12-29; the owner rejected it. The 4 fabricated images were removed; the gallery now shows only real makes.)
 
 ## 3. The standardised design system (codified likes/dislikes)
 
@@ -129,6 +130,8 @@ Where it must match exactly: **site header (top heading box) = gallery filter ba
 ## 5. Interactive components — exact behaviour
 
 ### 5.1 Gallery
+
+> **🚫 No fabricated product photos.** Only show blankets/throws the owner has actually made. If a real photo is missing, leave the slot empty or use a clearly-marked *"photo coming soon"* note — never an AI-generated or placeholder product. The live gallery currently shows **14 real makes** and grows toward 17 as real photos arrive; do not pad the count with fakes.
 
 - Heading above: "A look inside the workshop"; subsection heading: **"My Blanket Gallery"**.
 - Lead line: "Each blanket is shown in its styled photo. Sizes and prices are being added blanket by blanket as each photo is labelled."

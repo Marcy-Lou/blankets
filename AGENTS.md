@@ -1,0 +1,39 @@
+# AGENTS.md — READ THIS FIRST (any AI agent or contributor on Marcy-Lou's Blankets)
+
+You are about to work on a small-business website. The owner (Marcy-Lou) is hands-on and protective of her brand and her makes. These instructions are **binding**. Read them, then read the linked docs, *before* you change anything.
+
+## What this repo is
+A static site for **Marcy-Lou's Blankets** — a UK home-based sole trader selling chunky blankets/throws that are **hand-knitted by hand** (no needles, no machines). The current live design is **Design 2 = `option-b.html`** (one file: HTML + CSS + JS). `index.html` redirects to it; `policies.html` is a supporting page.
+
+## Mandatory reading (in this order)
+1. `website-build-guide.md` — the full build & maintenance standard. This is the source of truth.
+2. `bug-report-self.md` — incident log + binding rules. Learn from past mistakes so you don't repeat them.
+3. `DESIGN-TOKENS.md` — exact, copy-paste CSS values. Use these **verbatim**; never eyeball a colour.
+4. `README.md` — repo layout and how to preview locally.
+
+## The rules that are NEVER optional
+- **Never show a product the owner hasn't made.** Do **not** generate, fabricate, or use AI-created blanket/throw/workshop photos as if they were her work. If a real photo is missing, leave the slot empty or use a clearly-marked *"photo coming soon"* note — **never** a fake product. (This was done once by mistake; the owner rejected it outright.)
+- **The word "bespoke" is banned.** Say *"Custom orders"*.
+- **Exact signature pink** must appear identically on header = filter bar = about = footer. Copy the layered gradient from `DESIGN-TOKENS.md` word-for-word. Near-miss pinks are rejected.
+- **Zero `blur(` anywhere** on Design 2. No frosted/translucent blur. Use solid high-density label backgrounds so text stays crisp.
+- **Gallery stays still on hover** — no tilt/zoom/lift on gallery items (it read as "blur" to the owner). Tilt applies **only** to hero inset, feature figure, range items and collection cards.
+- **Small named changes only.** "Maybe change X" is *not* approval. A design she loves is frozen until she explicitly says "change it to X".
+- **Present the rendered file** — the exact one you edited, not code and not a look-alike.
+- **Verify before claiming done** using the Section 9 checklist in the guide: `blur(` count = 0, gallery count correct, range count correct, JSON-LD parses, all JS passes `node --check`, page serves `200`.
+- **Snapshot before editing** (`saved-versions/` + `CHECKSUMS.txt`); save a new liked version only after she loves it.
+
+## Current state (as of the latest commit)
+- Gallery shows **14 real makes** (Set 1 ×7 + Set 2 ×7 supplied). It grows toward 17 as real photos are supplied — **do not pad with fakes**.
+- About uses `images/packaging-still.jpg` (a real photo). Every other image is a real photo the owner provided.
+- Branch you are on: **`arena/98786e44-blankets`**. Push only to this branch.
+
+## Workflow
+1. Read the four docs above.
+2. Snapshot: `cp option-b.html saved-versions/0N-option-b.html`, then update `CHECKSUMS.txt` with `sha256sum option-b.html`.
+3. Make the **one named change**. Append CSS override blocks rather than rewriting history; always verify the *last* winning rule.
+4. Verify with the Section 9 checklist. Serve locally: `python3 -m http.server 8080`, then `curl -s -o /dev/null -w '%{http_code}' http://localhost:8080/option-b.html` → should be `200`.
+5. Present the rendered `option-b.html`.
+6. Commit to this branch and push: `git push origin arena/98786e44-blankets`. Open a PR to `main` **only** when the owner asks.
+
+## Facts that never change without the owner saying so
+Contact email everywhere: **marcyloublankets@gmail.com**. Prices in GBP. Launch year **2027**. Delivery: Royal Mail tracked, UK-wide. Language: plain English, no jargon. Font: **Georgia** throughout. Emoji icons are liked in headings/steps.

@@ -2,6 +2,8 @@
 
 Hand-knitted chunky blankets & throws, made by bare hands in the UK. This repository holds the website.
 
+**👋 Any AI agent or contributor:** start with [`AGENTS.md`](AGENTS.md) — it points to the full standards and the rules that are never optional (including: never show a product the owner hasn't made).
+
 ## Live site
 - Root: `index.html` (redirects to the current design)
 - Current design (Design 2): **`option-b.html`**
@@ -33,5 +35,5 @@ python3 -m http.server 8080
 ```
 
 ## Notes
-- Four images are AI-generated placeholders (the 3 Set-2 photos `seventh-baby`, `tenth-throw`, `tenth-throw-yellow-border`, and `workshop-still`) — swap for real photos when available.
+- **Only real makes are shown.** The gallery currently displays 14 real blankets/throws; it expands toward 17 as real photos are supplied. Never add AI-generated or fabricated product photos — leave gaps or mark "photo coming soon" instead.
 - Contact: marcyloublankets@gmail.com · UK delivery via Royal Mail tracked · Prices in GBP · Launch year 2027.
