@@ -35,5 +35,5 @@ python3 -m http.server 8080
 ```
 
 ## Notes
-- **Only real makes are shown.** The gallery currently displays 14 real blankets/throws; it expands toward 17 as real photos are supplied. Never add AI-generated or fabricated product photos — leave gaps or mark "photo coming soon" instead.
+- **Only real, supplied photos are shown.** The gallery displays all **17 real sales photos** (Set 1 ×7 + Set 2 ×10). Never add AI-generated or fabricated product photos — leave gaps or mark "photo coming soon" instead.
 - Contact: marcyloublankets@gmail.com · UK delivery via Royal Mail tracked · Prices in GBP · Launch year 2027.

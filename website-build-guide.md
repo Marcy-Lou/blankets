@@ -131,7 +131,7 @@ Where it must match exactly: **site header (top heading box) = gallery filter ba
 
 ### 5.1 Gallery
 
-> **🚫 No fabricated product photos.** Only show blankets/throws the owner has actually made. If a real photo is missing, leave the slot empty or use a clearly-marked *"photo coming soon"* note — never an AI-generated or placeholder product. The live gallery currently shows **14 real makes** and grows toward 17 as real photos arrive; do not pad the count with fakes.
+> **🚫 No fabricated product photos.** Only show blankets/throws the owner has actually made. If a real photo is missing, leave the slot empty or use a clearly-marked *"photo coming soon"* note — never an AI-generated or placeholder product. The live gallery shows **17 real sales photos** (full Set 1 ×7 + Set 2 ×10). Never pad with fakes.
 
 - Heading above: "A look inside the workshop"; subsection heading: **"My Blanket Gallery"**.
 - Lead line: "Each blanket is shown in its styled photo. Sizes and prices are being added blanket by blanket as each photo is labelled."

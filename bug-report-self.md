@@ -23,9 +23,10 @@ This file backs up `website-build-guide.md` with the live incident log and the r
 | # | Date | Symptom | Root cause | Fix |
 |---|------|---------|-----------|-----|
 | 00 | 2026-12-29 | Site missing from repo — only README present | Prior build not committed / lost | Reconstructed Design 2 (`option-b.html`) from `website-build-guide.md` and supplied assets; live as `index.html` redirect |
-| 01 | 2026-12-29 | 3 gallery photos + workshop still absent | Only 14 of 17 Set-2 photos supplied | FIRST wrongly generated **AI placeholder products**; owner rejected. **FIXED:** removed all 4 fakes, gallery now shows 14 real makes, About uses real `packaging-still.jpg`, range `Baby & Pram` re-mapped to a real photo. Added binding rule #9 (never fabricate products). |
+| 01 | 2026-12-29 | 3 gallery photos + workshop still absent | Only 14 of 17 Set-2 photos supplied | FIRST wrongly generated **AI placeholder products**; owner rejected. **FIXED:** removed all 4 fakes, gallery showed 14 real makes, About used real `packaging-still.jpg`, range `Baby & Pram` re-mapped. Added binding rule #9 (never fabricate products). |
+| 02 | 2026-12-29 | Gallery at 14, 3 slots empty | Owner supplied 17 real `-sale` sales images + 2 contact sheets | **FIXED:** integrated all 17 sales photos into gallery (Set 1 ×7 + Set 2 ×10) and range; kept original `blanket-7-sale.jpg` as the background throw; placed 2 contact sheets in About as a "full range" preview. Gallery now 17, zero fakes. |
 
 ## Open items for the owner
-- Replace the 4 AI-generated placeholder images with real photos when available (filenames in `images/sale-set-2/` and `images/`).
 - Confirm domain/CraftStore facts (home-based sole trader; no invented address/phone/ratings).
 - Decide whether `index.html` should redirect to `option-b.html` or become the canonical page.
+- (Optional) Swap the original `blanket-7` background for the new `blanket-7-sale.jpg` sales version if it suits the fixed backdrop — currently the original is kept as the background throw per the guide's mandate.

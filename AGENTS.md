@@ -23,7 +23,7 @@ A static site for **Marcy-Lou's Blankets** — a UK home-based sole trader selli
 - **Snapshot before editing** (`saved-versions/` + `CHECKSUMS.txt`); save a new liked version only after she loves it.
 
 ## Current state (as of the latest commit)
-- Gallery shows **14 real makes** (Set 1 ×7 + Set 2 ×7 supplied). It grows toward 17 as real photos are supplied — **do not pad with fakes**.
+- Gallery shows **17 real sales photos** (full Set 1 ×7 + Set 2 ×10, filenames end `-sale`). Never fabricate; if a product photo is ever missing, leave the slot empty or mark "photo coming soon".
 - About uses `images/packaging-still.jpg` (a real photo). Every other image is a real photo the owner provided.
 - Branch you are on: **`arena/98786e44-blankets`**. Push only to this branch.
 
