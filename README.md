@@ -17,9 +17,10 @@ policies.html         # delivery / returns / care / baby-safety
 images/               # logo, packaging still, workshop still
 images/sale-set-1/    # gallery Set 1 (×7, blanket-7 is the site background)
 images/sale-set-2/    # gallery Set 2 (×10)
-saved-versions/       # revert points (00–04) + CHECKSUMS.txt
+saved-versions/       # genuine revert points (00 pre-standardisation, 01 frozen-loved, 02 standardised, 03 current Design 2 [verified fingerprint bad77e508bfd2e3a], 04 Design 1/A) + CHECKSUMS.txt
 website-build-guide.md# Full build & maintenance guide (read before editing)
 bug-report-self.md    # Incident log + binding rules
+DESIGN-ETHICS.md     # Competency bar (bachelor's-level, bare minimum) + design-ethics charter (Rams, Norman, Nielsen, Papanek, Monteiro, Harris…)
 ```
 
 ## How to work on it

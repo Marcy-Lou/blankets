@@ -9,7 +9,13 @@ A static site for **Marcy-Lou's Blankets** — a UK home-based sole trader selli
 1. `website-build-guide.md` — the full build & maintenance standard. This is the source of truth.
 2. `bug-report-self.md` — incident log + binding rules. Learn from past mistakes so you don't repeat them.
 3. `DESIGN-TOKENS.md` — exact, copy-paste CSS values. Use these **verbatim**; never eyeball a colour.
-4. `README.md` — repo layout and how to preview locally.
+4. `DESIGN-ETHICS.md` — the competency bar (bachelor's-level, bare minimum) and the synthesised design-ethics charter. **Read before editing.**
+5. `README.md` — repo layout and how to preview locally.
+
+## Competency bar — bachelor's level, bare minimum
+Any AI or person editing this site must meet at least a **bachelor's-degree level of web design & development competency** (semantic HTML, modern CSS layout, responsive/mobile-first, WCAG 2.1/2.2 AA, dependency-free JS that passes `node --check`, git, and the ability to follow a written spec literally). If it can't, it should ask a human — not guess.
+
+It must also work to the **bare minimum**: do only the named change. No scope creep, no gold-plating, no unrequested redesign. The smallest edit that satisfies the request is the right one. Full detail and the ethics charter: [`DESIGN-ETHICS.md`](DESIGN-ETHICS.md).
 
 ## The rules that are NEVER optional
 - **Never show a product the owner hasn't made.** Do **not** generate, fabricate, or use AI-created blanket/throw/workshop photos as if they were her work. If a real photo is missing, leave the slot empty or use a clearly-marked *"photo coming soon"* note — **never** a fake product. (This was done once by mistake; the owner rejected it outright.)
@@ -25,6 +31,7 @@ A static site for **Marcy-Lou's Blankets** — a UK home-based sole trader selli
 ## Current state (as of the latest commit)
 - Gallery shows **17 real sales photos** (full Set 1 ×7 + Set 2 ×10, filenames end `-sale`). Never fabricate; if a product photo is ever missing, leave the slot empty or mark "photo coming soon".
 - About uses `images/packaging-still.jpg` (a real photo). Every other image is a real photo the owner provided.
+- **Genuine saved-versions** live in `saved-versions/`: `00` pre-standardisation, `01` frozen-loved, `02` standardised, **`03` = current Design 2 (verified `.page-photo-bg` fingerprint `bad77e508bfd2e3a`)**, `04` Design 1/A. The live working file is `option-b.html`.
 - Branch you are on: **`arena/98786e44-blankets`**. Push only to this branch.
 
 ## Workflow

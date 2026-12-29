@@ -6,6 +6,12 @@
 
 ---
 
+## 0. Standards & ethics overlay (the bar for any AI/contributor)
+
+Any AI or person working on this site must operate at a **bachelor's-degree level of web competency** and to the **bare minimum** (only the named change — no redesign, no scope creep). The full bar and the synthesised design-ethics charter (Rams, Norman, Nielsen, Krug, Marcotte, Kalbag/Mac, Papanek, Monteiro, Harris/Bowles, Ive, Frost, Drasner) live in [`DESIGN-ETHICS.md`](DESIGN-ETHICS.md). That document is part of this guide's binding standard.
+
+The canonical "Design 2 current" file is preserved as `saved-versions/03-design2-current-uniform-photos-studio.html`; its `.page-photo-bg` fingerprint is `bad77e508bfd2e3a` (verified). Treat that as the reference for the liked layout — especially the Custom Blanket Studio, which is frozen unless the owner approves a change.
+
 ## 1. Project facts (never change these without the owner saying so)
 
 - Business: **Marcy-Lou's Blankets** — UK home-based sole trader selling chunky blankets/throws that are **hand-knitted by hand**.
