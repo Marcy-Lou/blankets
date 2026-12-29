@@ -193,6 +193,7 @@ Local preview: `python3 -m http.server 8080 --directory /home/user/blankets --bi
 6. **Motion too loud or inaccessible:** use contained, restrained shine/zoom/entrance animation and verify reduced-motion behaviour. Never use pointer-follow tilt or cursor glow.
 7. **“Blur” that wasn't `blur(`:** translucent labels or excessive motion can make text soft. Use crisp labels and restrained motion; grep counts alone are not enough.
 8. **Unapproved scope or fake content:** confirm the brief, snapshot first, and never invent products, claims or pricing.
+9. **Image deliverable not visible in chat:** verify the JPEG and a direct image URL. A successful file presentation or HTTP 200 does not prove chat rendering; record the incident and use a direct GitHub image link when the viewer is unreliable.
 
 ## 11. Photo and artwork rules
 
