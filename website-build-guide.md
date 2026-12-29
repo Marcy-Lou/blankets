@@ -4,7 +4,7 @@
 
 **Current owner brief — 2026-12-29:** a light, pastel-pink, Apple-esque shopping experience with elegant open listings, shared toolbars, subtle entrance/hover motion, moving shine, and a clearly present real blanket-7 photograph/texture in the background. This brief supersedes the earlier dark purple framing, heavy card treatment and static-picture rules. The previous files are preserved as restore points, not as instructions to restore those retired styles.
 
-**Saved-version lineage:** `saved-versions/` contains `00`–`14` and `CHECKSUMS.txt`. Version `03` is the canonical earlier liked layout and Custom Blanket Studio reference. Versions `07`–`14` are pre-refinement restore points, not approved liked versions; version `08` also includes the original blanket-7 binary for a complete asset restore, version `09` preserves the pre-pink-texture HTML and texture, version `10` preserves the page before the pink-and-lemon listing removal, and version `11` preserves the page before the hero showcase removal; version `12` preserves the page before visible Gallery Expand controls and direct-image fallback links were added; version `13` preserves the page before the owner-approved blanket-7 hero/Standard Range images and How It Works icon change; version `14` preserves the page before the owner-requested Presentation yarn-basket image. The live files are the current pastel refinement pending owner review.
+**Saved-version lineage:** `saved-versions/` contains `00`–`15` and `CHECKSUMS.txt`. Version `03` is the canonical earlier liked layout and Custom Blanket Studio reference. Versions `07`–`15` are pre-refinement restore points, not approved liked versions; version `08` also includes the original blanket-7 binary for a complete asset restore, version `09` preserves the pre-pink-texture HTML and texture, version `10` preserves the page before the pink-and-lemon listing removal, and version `11` preserves the page before the hero showcase removal; version `12` preserves the page before visible Gallery Expand controls and direct-image fallback links were added; version `13` preserves the page before the owner-approved blanket-7 hero/Standard Range images and How It Works icon change; version `14` preserves the page before the owner-requested Presentation yarn-basket image; version `15` preserves the page before the owner-approved chunky-yarn Presentation image. The live files are the current pastel refinement pending owner review.
 
 ---
 
@@ -82,7 +82,7 @@ The authoritative literal values are in [`DESIGN-TOKENS.md`](DESIGN-TOKENS.md). 
    - **Range (`#range`):** separate open 11-card listing with starting prices; all 11 cards have photos, with Standard using the owner-approved blanket-7 cream-room image. Never nest it inside the gallery.
    - **Pricing (`#pricing`):** sizing/pricing table with a pastel header and hairline rows, not a dark table card.
    - **Process / How it works:** open steps with pastel number circles.
-   - **Presentation (`#presentation`):** owner-requested decorative `images/pink-yarn-wicker-basket.jpg` in a contained frame, with a matching pastel yarn label; it is not a product listing.
+   - **Presentation (`#presentation`):** owner-requested decorative `images/pink-chunky-yarn-wicker-basket.jpg` in a contained frame, with a matching pastel yarn label; it is not a product listing.
    - **About (`#about`):** light pink full-width band, open copy and real `images/packaging-still.jpg`. Never substitute a missing workshop image or a fabricated workshop photo.
    - **FAQ (`#faq`):** hairline-separated `<details>` items with +/× markers. Visible Q&A text must match the FAQPage schema word-for-word.
    - **Delivery (`#delivery`):** open delivery/returns/care/baby-safety/deposit/policy columns, then the four-step journey. Link to `policies.html`.
@@ -178,7 +178,7 @@ Local preview: `python3 -m http.server 8080 --directory /home/user/blankets --bi
 [ ] All inline scripts pass node --check; JSON-LD parses; visible FAQ count = 8.
 [ ] No duplicate IDs; all referenced local images exist and both pages/images serve 200.
 [ ] Studio markup, prices and JavaScript behaviour are preserved.
-[ ] SHA-256 recorded; saved-version checksums 00–14 pass.
+[ ] SHA-256 recorded; saved-version checksums 00–15 pass.
 [ ] Present the exact rendered file just edited and wait for owner approval before
     saving a new liked version.
 ```
@@ -198,13 +198,13 @@ Local preview: `python3 -m http.server 8080 --directory /home/user/blankets --bi
 
 - Saleable recreations must show exactly the same product; only setting/presentation may change.
 - Use the supplied styled `-sale` versions for the live product images. The current audit mapping is: Set 1 base filenames map to their corresponding `-sale` sources; Set 2 maps `seventh-baby.jpg` → `seventh-baby-blanket-sale.jpg`, `ninth-belly-time.jpg` → `ninth-belly-time-blanket-sale.jpg`, `tenth-throw.jpg` → `tenth-throw-no-border-sale.jpg`, and remove other Set 2 `-sale` suffixes in the live filenames. Keep the corrected `blanket-7-sale.jpg` styled sofa asset for its existing background/metadata uses. Use the owner-approved cream-room presentation only in the hero and Standard Range, never in the Gallery.
-- Logo: settled `logo-new-3d.jpg`; do not restore hand/logo variants. About retains real `packaging-still.jpg`; the Presentation yarn-basket image is decorative only and is never a product listing. Never restore a missing workshop image or invent one.
+- Logo: settled `logo-new-3d.jpg`; do not restore hand/logo variants. About retains real `packaging-still.jpg`; the Presentation chunky-yarn image is decorative only and is never a product listing. Never restore a missing workshop image or invent one.
 - The derived knit texture is allowed only as a background texture. It must never be presented as another blanket or used to pad the gallery.
 
 ## 12. Handover — how another AI/designer should start
 
 1. Read this guide, `bug-report-self.md`, `DESIGN-TOKENS.md` and `DESIGN-ETHICS.md`.
-2. Open `option-b.html` (Design 2), `index.html` (loading interstitial), `policies.html` and `saved-versions/` (00–14). Work on Design 2 and its loading screen unless the owner says otherwise.
+2. Open `option-b.html` (Design 2), `index.html` (loading interstitial), `policies.html` and `saved-versions/` (00–15). Work on Design 2 and its loading screen unless the owner says otherwise.
 3. Snapshot before editing, make the current named brief, verify with Section 9, present the exact rendered result and a working preview link. Wait for her judgement before saving a liked version.
 4. Keep the theme coherent: pastel pink/ivory, open listings, shared toolbars, real styled photography and derived texture, subtle moving shine, Georgia words, zero blur, preserved Studio and real content.
 

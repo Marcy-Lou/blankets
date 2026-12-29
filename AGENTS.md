@@ -32,9 +32,9 @@ Work to the **smallest coherent scope that satisfies the current brief**. Usuall
 ## Current state
 - Gallery shows **16 real sales photos**; Range shows **11 size/category cards**, all with photos. The owner-approved blanket-7 cream-room presentation (`images/blanket-7-cream-room.jpg`) appears in the hero and Standard Range card; blanket 7 remains absent from the Gallery. Its supplied styled image remains in the existing background/metadata uses. All 17 supplied product images were audited against the styled `-sale` versions. The corrected blanket-7 file is the sofa image from the top right of the first contact sheet, SHA-256 `163b35372eb300e026353461be4cfd88df4b3db6e43b96beffa9fb454ac8aeae`.
 - The unnecessary contact-sheet preview boxes have been removed. Products remain in the Gallery and Range listings.
-- Presentation uses the owner-requested decorative pink-yarn-in-a-wicker-basket image (`images/pink-yarn-wicker-basket.jpg`), not a product listing; About retains `images/packaging-still.jpg`.
+- Presentation uses the owner-requested decorative chunky-pink-yarn-in-a-wicker-basket image (`images/pink-chunky-yarn-wicker-basket.jpg`), not a product listing; About retains `images/packaging-still.jpg`.
 - `index.html` is a pastel loading interstitial with animated stitches, a progress line and a manual fallback link; it redirects to `option-b.html` after two seconds.
-- Saved versions are `00`–`14`. Version `03` remains the canonical earlier liked Studio reference. Versions `07`–`14` are pre-refinement restore points, **not liked versions**. The current pastel refinement is pending owner review.
+- Saved versions are `00`–`15`. Version `03` remains the canonical earlier liked Studio reference. Versions `07`–`15` are pre-refinement restore points, **not liked versions**. The current pastel refinement is pending owner review.
 - Branch: **`arena/98786e44-blankets`**. Push only to this branch.
 
 ## Workflow
