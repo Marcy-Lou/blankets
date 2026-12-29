@@ -5,3 +5,5 @@ dbd79760c5a09080111a04718d958b99496ad5eb62733720904b0ccb03c37b8c  03-design2-cur
 676160e61bcde465e44ff7c2e39c65b54336eb6badc0eda41e0c794662725bfc  04-design1-A-restore-point.html
 bfecc5d001d6e8653cb7c10d954cb72b31191a8656aeccb7f1614a4d4b0bd9e4  05-design2-real-photos-before-merge.html
 2e51e7dda98550f49556d9fe58040d05eabffeb8e605edbdd71be906c5b8a912  06-design2-before-editorial-reset.html
+dc8769f4c84e0861db85dba9f28fd6c868472899649df39158cc4ef761de023a  07-design2-before-premium-refinement.html
+326b104dc362475d687f962840d70a870198502bcbc9dd11bed74da8ea6b4ae0  07-index-before-premium-loading.html
