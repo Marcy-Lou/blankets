@@ -1,7 +1,7 @@
 # Saved versions — revert points (do not edit these files directly)
 
 Copies only. The live working files are `../option-b.html` (Design 2) and `../index.html` (the branded loading interstitial).
-To go back to any version, tell the assistant: “restore saved version NN” — it will copy that file over the live file and verify the checksum. Nothing here changes unless you ask. Versions `07`–`12` are restore points, **not approved liked versions**.
+To go back to any version, tell the assistant: “restore saved version NN” — it will copy that file over the live file and verify the checksum. Nothing here changes unless you ask. Versions `07`–`13` are restore points, **not approved liked versions**.
 
 - 00 — Design 2 before the standardised build (restore point)
 - 01 — Design 2 frozen loved version (earlier milestone, untouched)
@@ -16,8 +16,9 @@ To go back to any version, tell the assistant: “restore saved version NN” �
 - 10 — Design 2 immediately before the owner-requested removal of the pink-and-lemon blanket-7 Gallery/Range listings (restore point, not a liked version)
 - 11 — Design 2 immediately before the owner-requested removal of the pink-and-lemon blanket-7 hero showcase (restore point, not a liked version)
 - 12 — Design 2 immediately before adding visible Expand controls and direct-image fallback links to the existing Gallery viewer (restore point, not a liked version)
+- 13 — Design 2 immediately before adding the owner-approved blanket-7 cream-room image to the hero and Standard Range and replacing the How It Works needle/thread icon (restore point, not a liked version)
 
-Version 03 remains the canonical reference for the earlier liked layout. The live `../option-b.html` is the current pastel/open-listing refinement with a translucent pink-tinted knit texture derived from the supplied real photograph, shared toolbars and subtler moving-shine motion. At the owner's request, the pink-and-lemon blanket-7 showcase was removed from the hero, Gallery and Range; the hero and Standard Range now use **Photo coming soon** slots. Its supplied image remains only in the existing background/metadata uses. Do not overwrite any saved version.
+Version 03 remains the canonical reference for the earlier liked layout. The live `../option-b.html` is the current pastel/open-listing refinement with a translucent pink-tinted knit texture derived from the supplied real photograph, shared toolbars and subtler moving-shine motion. Blanket 7 remains absent from the Gallery. The owner-approved cream-room presentation based on the supplied photograph is used in the hero and Standard Range; its supplied image also remains in the existing background/metadata uses. Do not overwrite any saved version.
 
 The Custom Blanket Studio layout in version 03 is loved by the user: preserve its layout, prices and behaviour unless she explicitly approves a change.
 

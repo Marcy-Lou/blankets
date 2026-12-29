@@ -16,3 +16,4 @@ da84b8387bea30523a3c1a448e4c6c3dd5722cb01fba675d708f16cc9616a9cb  09-option-b-be
 b3b70bda0660e75f898296313cc210c6bf88b176e0342ebcfb2912eaf2cd2386  10-option-b-before-pink-lemon-removal.html
 302f6ae04ae1073c245ac3a0c3cd978b7e46658a4d17ddfdf978f6e77f8ef210  11-option-b-before-hero-removal.html
 d42dbd5a822fe979165c4ce824f5220b1037a28bae8dc96a5c0cc6ef9930a2ab  12-option-b-before-expand-buttons.html
+2c068bc0f22d4c97aa396b29f942510e30489e4b34ad9e190db7c4c24b66156c  13-option-b-before-yellow-blanket-and-knitting-icon.html
