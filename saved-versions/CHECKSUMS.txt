@@ -9,3 +9,4 @@ dc8769f4c84e0861db85dba9f28fd6c868472899649df39158cc4ef761de023a  07-design2-bef
 326b104dc362475d687f962840d70a870198502bcbc9dd11bed74da8ea6b4ae0  07-index-before-premium-loading.html
 dfce91f8d8a099efd9d64d0efc927e4d666b38e1d08c5b92e80909b40f19c1e8  08-design2-before-pastel-shop-refinement.html
 19352f0a3afb9f63280f706ff8dd1ba8bafec288cab8fc480f0120c125c5a331  08-index-before-pastel-shop-refinement.html
+bf2e2c6db2558897a20f960548df595ba66a6e1c14e7434a12e492daeccab0fa  08-blanket-7-before-styled-replacement.jpg

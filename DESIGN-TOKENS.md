@@ -1,79 +1,78 @@
-# DESIGN-TOKENS.md — copy these values verbatim
+# DESIGN-TOKENS.md — current Design 2 values
 
-Any AI or contributor must use these exact strings. Do **not** approximate. If a value here and `website-build-guide.md` disagree, this file wins for CSS literals (it is the extracted source of truth).
+These values describe the **owner-requested pastel shop refinement of 2026-12-29**. This brief supersedes the earlier dark purple framing, heavy card treatment and static-picture rules. Do not restore those retired treatments. If this file and the live stylesheet disagree, inspect the last winning rule and correct the stylesheet; do not eyeball a replacement palette.
 
 ## 1. Root palette (`:root`)
 ```css
---cream:#fbf4f9; --paper:#fffdfc; --ink:#33142c; --brown:#6b3b6b;
---terra:#a85a9e; --terra-d:#8a4482; --blush:#f3d3e0; --sage:#b08ac2;
---gold:#d98bb4; --line:#eed7e4; --fuchsia:#e829c8; --pink:#e855ab;
---ease:cubic-bezier(.22,1,.36,1)
+--cream:#fffaf9; --paper:#fffdfd; --ink:#4b2938; --brown:#8a5a70;
+--terra:#c77791; --terra-d:#a84f70; --blush:#fce4ec; --sage:#e6d5df;
+--gold:#f3c6d5; --line:#f0d4df; --fuchsia:#e890ad; --pink:#e890ad;
+--ease:cubic-bezier(.22,1,.36,1);
+--btn-grad:linear-gradient(135deg,#f9d4e1,#f2b3c9 55%,#eda0ba);
+--btn-grad-rev:linear-gradient(135deg,#eda0ba,#f2b3c9 55%,#f9d4e1);
+--ul-grad:linear-gradient(90deg,#f9c9d9,#e890ad);
+--border-rest:#e9a4ba; --border-hover:#d87f9d;
+--page:#fff8fa; --plum:#51303f; --muted:#8a6575; --soft-line:#f0d5df;
+--card-shadow:0 14px 34px rgba(190,120,145,.10);
+--knit-texture:url("images/blanket-7-knit-texture.png");
+--photo-ease:cubic-bezier(.2,.8,.2,1);
 ```
+Dark berry values are for **text**, not card or toolbar backgrounds. Backgrounds, borders and controls use ivory and pastel pink; there are no purple round borders or purple background treatments.
 
-## 2. Signature pink (header = filter bar = about = footer)
-Apply the `.sig-pink` class. Copy these layers **word-for-word** (accepted only as an exact match):
+## 2. Light surfaces and the shared toolbar
+The current `.sig-pink` surface is a light pink wash:
 ```css
 .sig-pink{
-  background-image:
-    linear-gradient(rgba(150,88,189,.18),rgba(140,70,180,.13)),
-    linear-gradient(180deg,rgba(236,90,168,.55),rgba(214,51,132,.62) 55%,rgba(163,14,102,.72));
-  background-color:transparent;
-  background-size:auto;            /* NEVER remove — a leftover 100% 2px once squeezed this into a 2px hairline */
-  background-repeat:repeat;
+  background-image:linear-gradient(135deg,rgba(255,246,250,.96),rgba(252,224,235,.94));
+  background-color:#fff5f9;
+  background-size:auto;
+  background-repeat:no-repeat;
   background-position:0 0;
-  background-attachment:scroll,scroll;
+  background-attachment:scroll;
 }
 ```
-Near-miss pinks are rejected. Copy the layers; don't eyeball them.
-
-## 3. Buttons (settled palette & lettering)
+The header toolbar and gallery filter toolbar both use **`.toolbar`**:
 ```css
-/* resting */
-background:linear-gradient(135deg,#9658bd,#b45fc0 45%,#db66b8);
-color:#000;                 /* black text ALWAYS */
-border:2px solid #000;      /* 2px black border */
-box-shadow:0 3px 0 rgba(0,0,0,.24),0 10px 24px rgba(90,20,90,.16);  /* refined soft shadow */
-/* hover: a REVERSED pink→purple layer fades in (must not look striped/washed) */
-background:hover:linear-gradient(135deg,#db66b8,#b45fc0 45%,#9658bd);
-box-shadow:hover:0 4px 0 rgba(0,0,0,.24),0 14px 28px rgba(90,20,90,.22);  /* restrained 2px lift */
+.toolbar{
+  display:flex;align-items:center;gap:20px;min-height:64px;padding:9px 14px;
+  background:rgba(255,244,248,.94);border:1px solid #efc4d3;border-radius:18px;
+  box-shadow:0 8px 24px rgba(190,120,145,.10);
+}
 ```
-- Shine: a soft translucent sweep passing **behind** the text on hover (peak ~`rgba(255,255,255,.45)`). Shine must never change the box's own colour.
-- Email button: `mailto:marcyloublankets@gmail.com?subject=Blanket%20enquiry`.
-- Colours outside the pink/purple family (e.g. `#7c2099`, `#e75480` as a button colour) are rejected. Keep `#965…/#b45…/#db6…`.
+The header's outer `.site-header.sig-pink` is transparent so the actual toolbar is the same component as the filter bar. About, Order and Footer use light pink full-width bands, not dark rounded cards. Do not create a second toolbar visual language.
 
-## 4. Borders & refined picture interactions
-- Rest: `border:2px solid #d63384;` for prominent boxes; photography uses a fine pink frame or the existing settled border treatment. Keep frames consistent and crisp.
-- Gallery and range photographs sit in `.photo-frame` containers with `overflow:hidden`; hero photography sits in `.hero-inset`. On precise pointers, cards may lift `4px` and photographs may zoom to `scale(1.035)` inside those frames. Use the same easing and timing throughout.
-- Contact sheets, Presentation and About may use a gentle `scale(1.018)` on hover. Do not use pointer-follow tilt, scroll reveals or cursor glow. Keyboard focus remains visible; the lightbox photograph may stay still for inspection.
-- Pink boxes (header, filter bar, order/commission card, footer top edge) may use the settled `2px solid #d63384` → `#5b1499` hover treatment. All motion must be disabled or neutralised under `prefers-reduced-motion`.
-
-## 5. Menu & filter underlines
-Signature pink underline:
+## 3. Buttons
 ```css
-background:linear-gradient(90deg,#ff8fd4,#ec5aa8);  /* height 3px */
+background:linear-gradient(135deg,#f9d4e1,#f2b3c9 55%,#eda0ba);
+color:#000;                         /* black text ALWAYS */
+border:1px solid rgba(168,79,112,.28);
+border-radius:999px;
+box-shadow:0 8px 20px rgba(190,120,145,.14);
 ```
-- Header nav: underline hidden at rest, **sweeps in on hover**; the scrollspy `.active` link keeps its line. Nav text stays dark `#2a0a1e`; only the underline reacts.
-- Gallery filter words: same pink underline, sweeps in and thickens `3px`→`5px` on hover; selected filter keeps its line; the words stay **bold black** and never change size/colour. **No number badges** (delete any `.filter-count` span).
+Hover uses the reversed pastel gradient, a restrained 2px lift and a soft moving shine behind the label. The shine is translucent white/pink, never a dark overlay. Keep the email address `marcyloublankets@gmail.com`.
 
-## 6. Background & surface (current owner-approved premium refinement)
-- The main page uses a **softly faded real photograph of blanket 7** (`images/sale-set-1/blanket-7-sale.jpg`) beneath an ivory/blush/rose veil, with a fine inline SVG knit-stitch pattern. This is an explicit owner-approved replacement for the earlier rejected backdrop; do not restore the old unfiltered photographic treatment or invent another product image.
-- Use `--knit-texture` for the body and inner panels. Knitted-pink box backgrounds should be subtle, warm and readable: dark plum/ink text over ivory/blush, never a busy or low-contrast pattern.
-- Real product photographs remain in honest content frames. The faded blanket-7 backdrop is decorative and must not be presented as a different make.
-- `index.html` is a branded loading interstitial using the same knit texture, real logo and faded blanket-7 backdrop; it redirects to `option-b.html` after two seconds and provides a manual fallback link.
+## 4. Open listings, frames and picture motion
+- Gallery, Range, Collection, Process, Delivery and Studio content use **open listings with hairline separators and whitespace**. Do not put every item in a bordered, shadowed, dark rounded card.
+- Photography sits in `.photo-frame` (`overflow:hidden`, 20px radius); hero uses 24px and Presentation/About use 22px. The frame contains the image zoom and shine so captions never overlap.
+- On precise pointers, gallery/range/hero/Presentation/About images may scale to `scale(1.035)`. Open text steps may lift `3px`; there is no heavy card lift or shadow.
+- `.photo-frame::after` and `.hero-inset::after` provide a diagonal white/pink moving shine on hover. Buttons have their own soft shine sweep. Motion must be subtle, classy and reduced-motion safe.
+- The lightbox photograph may remain still for inspection; its controls use the same pastel palette.
 
-## 7. Logo
-- `images/logo-new-3d.jpg` (1450×920; thick purple outer oval, thin pink inner oval, pink wool tagline, **no hands**). Height 58px (48px ≤820px), snug to the left (`header-inner` padding-left 14px).
-- Presentation: transparent wrap + `mix-blend-mode:multiply` so the oval blends into the pink heading box.
-- Brand name "Marcy-Lou's Blankets" in dark `#2a0a1e`; tagline `em` in `#8e0e56`.
+## 5. Real-photo background and derived knit texture
+- The main page and loading screen use the **supplied styled sofa photograph** at `images/sale-set-1/blanket-7-sale.jpg`, SHA-256 `163b35372eb300e026353461be4cfd88df4b3db6e43b96beffa9fb454ac8aeae`. This is the top-right Blanket 7 image in the first full-range contact sheet, not the older bed photograph.
+- `images/blanket-7-knit-texture.png` is a small, softened, translucent crop derived from that same real photograph. It is a texture, not a fabricated product. Use it with the actual photograph beneath an ivory/pastel veil; do not replace either with an AI image.
+- The hero also has a clearly visible faded copy of the styled blanket-7 photograph behind a pastel gradient. The body retains the photograph and texture beneath its veil. No other product photo may become a page backdrop.
+- All 17 live product photographs were audited against the supplied styled `-sale` versions; blanket 7 was the only mismatch and has been corrected. Never use a raw/older version when the styled version is requested.
 
-## 8. Zero-blur guarantee & refined motion (Design 2)
-No `blur(` anywhere. No `backdrop-filter` frost. Captions/labels/badges use solid or high-density backgrounds so words stay crisp. **Use restrained, consistent hover effects:** subtle card lifts, contained photo zooms, soft shadows and polished action affordances. Do not reintroduce pointer-follow tilt, scroll reveals or cursor glow. Keyboard focus outlines remain for accessibility, and `prefers-reduced-motion` must neutralise animation and transforms.
+## 6. Motion and zero-blur standard
+- No `blur(` anywhere in `option-b.html` or `index.html`; no `backdrop-filter` frost.
+- Use the subtle hero entrance, contained image zoom, moving photo shine, button shine and loading stitches/progress line. Avoid pointer-follow tilt, cursor glow and scroll-reveal modules.
+- `prefers-reduced-motion` must disable animation, hide the shine sweep and neutralise hover/focus transforms.
 
-## 9. Knit texture & chrome (part of the identity)
-- `--knit-texture` is a fine inline SVG stitch pattern using `#d63384`; use it on the body and knitted-pink inner panels. Keep it subtle and non-interactive; do not use a fixed overlay on top of photographs.
-- Pink scroll-progress bar (`#ec5aa8→#d63384`), floating back-to-top button and scrollspy nav highlighting. No cursor glow, soft spotlight or pointer-follow tilt. All motion respects `prefers-reduced-motion`.
-- The loading screen uses animated stitch marks and a progress line only as a short branded interstitial; reduced-motion users see a static completed state.
+## 7. Logo and chrome
+- Use `images/logo-new-3d.jpg` (1450×920) at 52px desktop / 48px mobile, with the existing transparent/multiply presentation. Do not substitute hand/logo variants.
+- Scroll progress, back-to-top, navigation underlines, lightbox controls and toast all use the same pastel pink family. The lightbox itself is a light ivory viewer, not a dark purple overlay.
 
-## 10. Pricing (two lists — don't mix)
+## 8. Pricing — do not change without the owner
 - **Range starting prices:** Baby & Pram £115–£135 · Moses £105–£125 · Cot & Belly-Time £160–£185 · Prince & Princess £175–£200 · Standard £210–£240 · Queen £240–£270 · King £300–£340 · Christening £175–£200 · Baby Shower £175–£200 · His & Hers Duo from £230 · Custom Order quoted.
 - **Studio estimator (50% deposit):** Baby & Pram £125 (£62.50) · Moses £115 (£57.50) · Cot & Belly-Time £172.50 (£86.25) · Prince & Princess £187.50 (£93.75) · Standard Throw £225 (£112.50) · Queen £255 (£127.50) · King £320 (£160) · Custom dimensions = quote by email. Balance due on photo sign-off, before dispatch.
