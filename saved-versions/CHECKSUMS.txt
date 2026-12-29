@@ -10,3 +10,6 @@ dc8769f4c84e0861db85dba9f28fd6c868472899649df39158cc4ef761de023a  07-design2-bef
 dfce91f8d8a099efd9d64d0efc927e4d666b38e1d08c5b92e80909b40f19c1e8  08-design2-before-pastel-shop-refinement.html
 19352f0a3afb9f63280f706ff8dd1ba8bafec288cab8fc480f0120c125c5a331  08-index-before-pastel-shop-refinement.html
 bf2e2c6db2558897a20f960548df595ba66a6e1c14e7434a12e492daeccab0fa  08-blanket-7-before-styled-replacement.jpg
+da84b8387bea30523a3c1a448e4c6c3dd5722cb01fba675d708f16cc9616a9cb  09-option-b-before-pink-texture.html
+3ff8aa64c4e22a96bab2112aaf57c649acc1df849b8bb23cffe94e018d0d71e1  09-index-before-pink-texture.html
+0ed5b6fd4617e4c7c19858e4ecc790c3fa0dd2639a9cc4779d51efbae67c4537  09-blanket-7-knit-texture-before-pink.png
