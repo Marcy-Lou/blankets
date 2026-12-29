@@ -16,3 +16,5 @@ To go back to any version, tell the assistant: “restore saved version NN” �
 Version 03 remains the canonical reference for the earlier liked layout. The live `../option-b.html` is the current pastel/open-listing refinement with the corrected styled blanket-7 sofa photograph, derived real-photo knit texture, shared toolbars and moving-shine motion, pending owner review; do not overwrite any saved version.
 
 The Custom Blanket Studio layout in version 03 is loved by the user: preserve its layout, prices and behaviour unless she explicitly approves a change.
+
+These files are repository restore points, not automatically published or liked pages. A GitHub Pages deployment serves the live files; it does not approve a saved version. Verify any hosted preview separately before sharing its URL.

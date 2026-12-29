@@ -43,6 +43,7 @@ Work to the **smallest coherent scope that satisfies the current brief**. Usuall
 4. Verify with the guide's checklist. Serve locally with `python3 -m http.server 8080 --directory /home/user/blankets --bind 0.0.0.0`; both pages and images should return `200`.
 5. Present the rendered `option-b.html` and a working preview link; mention the loading screen too.
 6. Commit to this branch and push: `git push origin arena/98786e44-blankets`. Open a PR to `main` only when the owner asks.
+7. **A push is not a rendered preview.** If the owner asks for a GitHub Pages link, enable/verify Pages from this same branch and check the actual hosted page and assets. Never invent a URL. If the connected integration cannot administer Pages, tell the owner that the GitHub connection in Arena needs to be reconnected with Pages/admin permission.
 
 ## Facts that never change without the owner saying so
 Contact email: **marcyloublankets@gmail.com**. Prices in GBP. Launch year **2027**. Delivery: Royal Mail tracked, UK-wide. Plain English, no jargon. Font: **Georgia** throughout. Emoji icons are liked in headings/steps. Preserve the Custom Blanket Studio layout and behaviour unless she explicitly names a change.

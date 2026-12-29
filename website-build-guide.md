@@ -205,6 +205,14 @@ Local preview: `python3 -m http.server 8080 --directory /home/user/blankets --bi
 3. Snapshot before editing, make the current named brief, verify with Section 9, present the exact rendered result and a working preview link. Wait for her judgement before saving a liked version.
 4. Keep the theme coherent: pastel pink/ivory, open listings, shared toolbars, real styled photography and derived texture, subtle moving shine, Georgia words, zero blur, preserved Studio and real content.
 
+## 13. GitHub and rendered-preview handover
+
+1. Commit and push only to **`arena/98786e44-blankets`** in this session. Repository: **https://github.com/Marcy-Lou/blankets**.
+2. If the owner requests a GitHub Pages webpage, configure Pages from that same branch with source path `/`; do not switch to or push another branch for this session.
+3. Confirm the API-returned Pages `html_url`, then request the hosted `index.html`, `option-b.html` and every referenced image. The loading screen's relative redirect must resolve under the project-site path.
+4. Record the confirmed URL in `README.md` and present it only after it works. **A successful push is not proof of a Pages deployment.** If the GitHub integration returns a Pages permission error, tell the owner to reconnect GitHub in Arena with Pages/admin permission; never invent a URL.
+5. Keep the owner's approval workflow separate from deployment: publishing a preview does not make it a liked/saved version. Save a liked version only after the owner approves it.
+
 ## Open owner copy questions (do not silently change)
 
 - Confirm the tenth-throw colour wording: the supplied contact sheet shows grey/black/yellow, while some current HTML alt/caption text says blue/white.

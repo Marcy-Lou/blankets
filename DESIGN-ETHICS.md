@@ -56,3 +56,5 @@ The values below are non-negotiable. Each is attributed to a recognised source s
 ## 4. Enforcement
 
 The Section 9 verification checklist in `website-build-guide.md` is the pass/fail gate. A change that violates any principle above — a fabricated product photo, a new `blur(`, a dark pattern, an accessibility regression — is **rejected regardless of how it looks**. When wrong, revert first, apologise briefly, and fix.
+
+**Honest handover:** a committed/pushed file is not automatically a rendered website. Only present a GitHub Pages or other hosted preview after verifying the actual URL and its assets. Publishing a preview does not replace the owner's approval or the liked-version workflow.

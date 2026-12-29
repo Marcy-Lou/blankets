@@ -76,3 +76,7 @@ Hover uses the reversed pastel gradient, a restrained 2px lift and a soft moving
 ## 8. Pricing — do not change without the owner
 - **Range starting prices:** Baby & Pram £115–£135 · Moses £105–£125 · Cot & Belly-Time £160–£185 · Prince & Princess £175–£200 · Standard £210–£240 · Queen £240–£270 · King £300–£340 · Christening £175–£200 · Baby Shower £175–£200 · His & Hers Duo from £230 · Custom Order quoted.
 - **Studio estimator (50% deposit):** Baby & Pram £125 (£62.50) · Moses £115 (£57.50) · Cot & Belly-Time £172.50 (£86.25) · Prince & Princess £187.50 (£93.75) · Standard Throw £225 (£112.50) · Queen £255 (£127.50) · King £320 (£160) · Custom dimensions = quote by email. Balance due on photo sign-off, before dispatch.
+
+## 9. Handover verification
+- Use the current values above for both `option-b.html` and `index.html`; do not mix in retired dark-purple values.
+- A Git push is not proof of a rendered preview. Verify the actual GitHub Pages URL, loading redirect and every hosted image before sharing it. If Pages cannot be administered, ask the owner to reconnect GitHub in Arena rather than inventing a link.

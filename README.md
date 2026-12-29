@@ -35,6 +35,12 @@ The main page and loading screen use the **corrected supplied styled blanket-7 s
 3. Make the current named brief. Verify against the Section 9 checklist in the guide.
 4. Present the **rendered** file and a working preview link. Save a new liked version only after approval.
 
+## GitHub and rendered preview
+- Repository: **https://github.com/Marcy-Lou/blankets**.
+- Work is committed and pushed only to **`arena/98786e44-blankets`** in this session; do not switch or push another branch.
+- To publish a GitHub Pages preview, configure Pages with source branch `arena/98786e44-blankets` and root path `/`, then verify the actual hosted `index.html`, `option-b.html` and images. A successful `git push` alone does **not** prove that Pages is live.
+- The expected project-site URL is determined by GitHub after Pages is enabled; record the API-confirmed URL here before sharing it. If the connected integration cannot administer Pages, reconnect GitHub in Arena with Pages/admin permission rather than inventing a link.
+
 ## Local preview
 ```
 python3 -m http.server 8080 --directory /home/user/blankets --bind 0.0.0.0

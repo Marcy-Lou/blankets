@@ -12,6 +12,7 @@ This file backs up `website-build-guide.md` with the live incident log and the r
 7. **Snapshot before edit, save after she loves it** (`saved-versions/` + `CHECKSUMS.txt`). Restore points are not liked versions.
 8. **When wrong, revert first**, apologise, fix — don't stack unverified changes.
 9. **Never show a product the owner hasn't made.** No AI-generated or fabricated blanket/throw/workshop photos presented as her work. Missing photo = empty slot or honest “coming soon”, never a fake. A texture derived from an owner-supplied real photograph is allowed only as a background texture.
+10. **A push is not a preview.** Verify the actual GitHub Pages URL and hosted assets before sending a webpage link. If Pages cannot be administered by the connected integration, ask the owner to reconnect GitHub in Arena; never invent a URL.
 
 ## Protected fingerprint (current owner-requested direction)
 - **Pastel/open design:** ivory/blush/pastel-pink surfaces, pink borders/controls, no purple round borders, no purple background treatments, no dark rounded product cards and no heavy box around every listing. Header and gallery filter share `.toolbar` with identical responsive styling.
@@ -33,6 +34,7 @@ This file backs up `website-build-guide.md` with the live incident log and the r
 
 ## Open items for the owner
 - Review the current pastel/open listing direction, moving shine, hero backdrop/texture and loading screen; version `08` is the full pre-pastel-refinement revert point. Save a new liked version only after her approval.
+- GitHub Pages enablement is pending the connected integration's Pages/admin permission. Reconnect GitHub in Arena if needed, then configure and verify the project-site URL from `arena/98786e44-blankets`; do not treat the push alone as a live preview.
 - Confirm whether the two-second loading redirect feels right; it has a manual fallback link.
 - Confirm domain/CraftStore facts (home-based sole trader; no invented address/phone/ratings).
 - Confirm the tenth-throw wording: the supplied contact sheet shows grey/black/yellow, while some current HTML alt/caption text says blue/white. Product copy has not been silently changed.
