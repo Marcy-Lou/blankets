@@ -2,7 +2,7 @@
 
 **Purpose:** a step-by-step training guide for building and maintaining this website. Hand this document to any designer or AI and it should be able to rebuild the current site (Design 2: `option-b.html`) to the agreed standard, and keep working on it without breaking what the owner loves.
 
-**Version recorded:** Design 2 current — uniform gallery photos + Custom Blanket Studio (133,387 bytes, SHA-256 `dbd79760c5a09080111a04718d958b99496ad5eb62733720904b0ccb03c37b8c`). Saved revert copies live in `saved-versions/` (00–04) with `CHECKSUMS.txt`.
+**Canonical reference recorded:** Design 2 — uniform gallery photos + Custom Blanket Studio (133,387 bytes, SHA-256 `dbd79760c5a09080111a04718d958b99496ad5eb62733720904b0ccb03c37b8c`). Saved revert copies live in `saved-versions/` (00–05) with `CHECKSUMS.txt`. The live `option-b.html` is a later working merge; its pre-merge restore point is `05-design2-real-photos-before-merge.html`.
 
 ---
 
@@ -10,7 +10,7 @@
 
 Any AI or person working on this site must operate at a **bachelor's-degree level of web competency** and to the **bare minimum** (only the named change — no redesign, no scope creep). The full bar and the synthesised design-ethics charter (Rams, Norman, Nielsen, Krug, Marcotte, Kalbag/Mac, Papanek, Monteiro, Harris/Bowles, Ive, Frost, Drasner) live in [`DESIGN-ETHICS.md`](DESIGN-ETHICS.md). That document is part of this guide's binding standard.
 
-The canonical "Design 2 current" file is preserved as `saved-versions/03-design2-current-uniform-photos-studio.html`; its `.page-photo-bg` fingerprint is `bad77e508bfd2e3a` (verified). Treat that as the reference for the liked layout — especially the Custom Blanket Studio, which is frozen unless the owner approves a change.
+The canonical "Design 2 current" reference is preserved as `saved-versions/03-design2-current-uniform-photos-studio.html`; its `.page-photo-bg` fingerprint is `bad77e508bfd2e3a` (verified). Treat that as the reference for the liked layout — especially the Custom Blanket Studio, which is frozen unless the owner approves a change. The live `option-b.html` is a later, owner-selected merge toward that visual language; do not assume it is byte-identical to version 03, and do not replace either file without a named instruction.
 
 ## 1. Project facts (never change these without the owner saying so)
 
@@ -97,8 +97,8 @@ Where it must match exactly: **site header (top heading box) = gallery filter ba
 ### 3.6 The background throw (most protected element)
 
 - **One** fixed layer only: `<div class="page-photo-bg">`, first in `<body>`, `position:fixed; inset:0; z-index:-1`, `background:url('images/sale-set-1/blanket-7-sale.jpg') **center 35%/cover** no-repeat`, `filter:saturate(1.12)`, mask fading from opaque at top to `.7` alpha at bottom. Position `center 35%` was the owner's explicit choice — do not move it unasked.
-- The photo exists **only** in that layer (verify: exactly one `blanket-7-sale` background url in the page-photo-bg rule). **Never put the photo inside boxes.** All boxes are see-through transparent tints over it (fixes 4–7 ghosting attempts were deleted).
-- A light purple tint sits over boxes *and* photos (`.photo-tint::after` on 19 wrapped photos; range `.ph` tinted via background layer) — gentle after the 50/50 balance.
+- The **background throw (blanket 7)** exists **only** in that layer (verify: exactly one `blanket-7-sale` background url in the page-photo-bg rule). **Never put that background throw inside boxes.** Other real product photos belong in the gallery, range and hero as specified below. All boxes are see-through transparent tints over the background (fixes 4–7 ghosting attempts were deleted).
+- Keep any light purple photo/box tint gentle and `pointer-events:none`. The live merged file uses direct image borders/shadows and the range `.ph::after` tint; version 03's `.photo-tint` wrappers are a reference, not a reason to invent photos or placeholders.
 - Black writing (`#000`) is used over the ghosted blanket for readability, except: dark gallery caption labels, `.ph-badge`, and the lightbox caption (white text on dark), and the dark text on the pink header/footer.
 
 ### 3.7 Header and logo
@@ -126,7 +126,7 @@ Where it must match exactly: **site header (top heading box) = gallery filter ba
    - **Pricing (`#pricing`):** sizing/pricing table in `.table-wrap`.
    - **Process / How it works:** steps.
    - **Presentation (`#presentation`):** `.feature-figure` with `images/packaging-still.jpg` (folded ribboned blanket + blush gift box; no needles/tools), `.feature-chip` solid label.
-   - **About (`#about`):** `.about-card` — **exact signature pink background, black text** (white-on-dark was unreadable; black-on-black rejected). Photo `images/workshop-still.jpg` (yarn balls + partly knitted blanket, **needle-free**: hand-knitting means no needles/hooks/tools in any picture). Note: its `alt` text historically mentioned needles — fix wording if touching.
+   - **About (`#about`):** `.about-card` — **exact signature pink background, black text** (white-on-dark was unreadable; black-on-black rejected). Photo `images/packaging-still.jpg` (the real folded/ribboned blanket and gift box; no needles/tools). Never substitute the deleted `workshop-still.jpg` or a fabricated workshop image.
    - **FAQ (`#faq`):** purple shine `<details>` boxes, summary with +/× marker. Visible Q&A text must match the FAQPage schema word-for-word.
    - **Delivery (`#delivery`):** "Good to know, in plain English" — delivery/returns/care/baby-safety/details/questions cards (Royal Mail tracked, 50% deposit, 2–4 weeks to knit…), link to `policies.html`, then the **journey visualiser** (Section 5.4).
    - **Order (`#order`):** `.order-card` (exact pink family) containing, in order: heading + intro, **Custom Blanket Studio estimator** (Section 5.3), the **4 enquiry step boxes** (💬 Say hello / 📝 Get a quote / 💳 Pay the deposit / 📦 Receive it) with **words centred horizontally and vertically** (`.order-steps{text-align:center}` + flex column `justify-content:center` — verified loved), then the email note (black text).

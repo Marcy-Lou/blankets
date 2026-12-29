@@ -29,14 +29,14 @@ It must also work to the **bare minimum**: do only the named change. No scope cr
 - **Snapshot before editing** (`saved-versions/` + `CHECKSUMS.txt`); save a new liked version only after she loves it.
 
 ## Current state (as of the latest commit)
-- Gallery shows **17 real sales photos** (full Set 1 ×7 + Set 2 ×10, filenames end `-sale`). Never fabricate; if a product photo is ever missing, leave the slot empty or mark "photo coming soon".
+- Gallery shows **17 real sales photos** (full Set 1 ×7 + Set 2 ×10). Use the actual repo paths: most Set 1/Set 2 files use base names; `blanket-7-sale.jpg` is the exception. Never fabricate; if a product photo is ever missing, leave the slot empty or mark "photo coming soon".
 - About uses `images/packaging-still.jpg` (a real photo). Every other image is a real photo the owner provided.
-- **Genuine saved-versions** live in `saved-versions/`: `00` pre-standardisation, `01` frozen-loved, `02` standardised, **`03` = current Design 2 (verified `.page-photo-bg` fingerprint `bad77e508bfd2e3a`)**, `04` Design 1/A. The live working file is `option-b.html`.
+- **Saved versions** live in `saved-versions/`: `00` pre-standardisation, `01` frozen-loved, `02` standardised, **`03` = canonical liked Design 2 reference (verified `.page-photo-bg` fingerprint `bad77e508bfd2e3a`)**, `04` Design 1/A, `05` = pre-merge restore point. The live working file is `option-b.html`; the current Dark Luxe merge is pending owner approval.
 - Branch you are on: **`arena/98786e44-blankets`**. Push only to this branch.
 
 ## Workflow
-1. Read the four docs above.
-2. Snapshot: `cp option-b.html saved-versions/0N-option-b.html`, then update `CHECKSUMS.txt` with `sha256sum option-b.html`.
+1. Read the docs above.
+2. Snapshot: `cp option-b.html saved-versions/NN-<description>.html`, then update `CHECKSUMS.txt` with `sha256sum option-b.html`.
 3. Make the **one named change**. Append CSS override blocks rather than rewriting history; always verify the *last* winning rule.
 4. Verify with the Section 9 checklist. Serve locally: `python3 -m http.server 8080`, then `curl -s -o /dev/null -w '%{http_code}' http://localhost:8080/option-b.html` → should be `200`.
 5. Present the rendered `option-b.html`.
