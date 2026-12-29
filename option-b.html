@@ -93,7 +93,7 @@ body{
   margin:0;font-family:Georgia,"Times New Roman",serif;color:var(--ink);line-height:1.65;
   background-color:var(--page);
   background-image:
-    linear-gradient(180deg,rgba(255,248,250,.60),rgba(255,248,250,.78)),
+    linear-gradient(180deg,rgba(255,248,250,.48),rgba(255,248,250,.68)),
     var(--knit-texture),
     url("images/sale-set-1/blanket-7-sale.jpg");
   background-size:auto,180px 180px,cover;
@@ -154,7 +154,7 @@ section{padding:82px 0;position:relative;scroll-margin-top:112px}
 /* Pastel buttons with a soft moving shine and black lettering. */
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:.45em;font-family:Georgia,serif;font-weight:bold;font-size:.98rem;color:#000;background:var(--btn-grad);border:1px solid rgba(168,79,112,.28);border-radius:999px;padding:.78em 1.45em;cursor:pointer;text-decoration:none;position:relative;overflow:hidden;box-shadow:0 8px 20px rgba(190,120,145,.14);transition:transform .25s var(--ease),box-shadow .25s var(--ease)}
 .btn::before{content:"";position:absolute;inset:0;background:var(--btn-grad-rev);opacity:0;transition:opacity .25s var(--ease);z-index:0}
-.btn::after{content:"";position:absolute;top:0;left:-60%;width:50%;height:100%;background:linear-gradient(120deg,transparent,rgba(255,255,255,.65),transparent);transform:skewX(-20deg);transition:left .55s var(--ease);z-index:0}
+.btn::after{content:"";position:absolute;top:0;left:-60%;width:50%;height:100%;background:linear-gradient(120deg,transparent,rgba(255,255,255,.42),transparent);transform:skewX(-20deg);transition:left .55s var(--ease);z-index:0}
 .btn:hover::before{opacity:1}
 .btn:hover::after{left:120%}
 .btn>*{position:relative;z-index:1}
@@ -184,7 +184,7 @@ section{padding:82px 0;position:relative;scroll-margin-top:112px}
 
 /* A moving light sweep, never a heavy card or a dark overlay. */
 .photo-frame{position:relative;overflow:hidden;background:var(--blush);border-radius:20px}
-.photo-frame::after,.hero-inset::after{content:"";position:absolute;top:-30%;bottom:-30%;left:-45%;width:38%;z-index:2;pointer-events:none;opacity:0;background:linear-gradient(110deg,transparent,rgba(255,255,255,.62),rgba(255,221,235,.34),transparent);transform:translateX(-160%) skewX(-18deg);transition:transform .85s var(--photo-ease),opacity .18s ease}
+.photo-frame::after,.hero-inset::after{content:"";position:absolute;top:-30%;bottom:-30%;left:-45%;width:38%;z-index:2;pointer-events:none;opacity:0;background:linear-gradient(110deg,transparent,rgba(255,255,255,.42),rgba(255,221,235,.22),transparent);transform:translateX(-160%) skewX(-18deg);transition:transform .85s var(--photo-ease),opacity .18s ease}
 .photo-frame:hover::after,.hero-inset:hover::after{opacity:1;transform:translateX(360%) skewX(-18deg)}
 .hero-inset.photo-frame{border-radius:24px}
 
