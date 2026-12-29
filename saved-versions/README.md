@@ -9,7 +9,8 @@ To go back to any version, tell the assistant: "restore saved version NN" — it
 - 03 — Design 2 current: uniform gallery photos + Custom Blanket Studio (the liked layout — do not change the Studio without approval)
 - 04 — Design 1/A restore point
 - 05 — Design 2 with the 17 real photos, before the Dark Luxe merge (pre-merge restore point)
+- 06 — Design 2 immediately before the owner-requested editorial reset (pre-reset restore point)
 
-Version 03 remains the canonical reference for the liked layout. The live `../option-b.html` is a later working merge toward version 03's visual language, pending owner approval; do not overwrite version 03.
+Version 03 remains the canonical reference for the earlier liked layout. The live `../option-b.html` is a later working editorial reset with a CSS-only background and static pictures, pending owner review; do not overwrite any saved version.
 
 The Custom Blanket Studio layout in version 03 is loved by the user: no changes to it without her approval.

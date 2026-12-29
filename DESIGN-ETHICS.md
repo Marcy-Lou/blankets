@@ -30,7 +30,7 @@ The values below are non-negotiable. Each is attributed to a recognised source s
 | # | Principle | Source | What it means on THIS site |
 |---|-----------|--------|---------------------------|
 | 1 | **Honesty** — good design is honest; it never makes a product seem more than it is | Dieter Rams, *10 Principles of Good Design*; Victor Papanek, *Design for the Real World* | Never show a blanket the owner hasn't made. **No AI/fake product photos.** Prices, lead times and "hand-knitted by hand" claims are literally true. |
-| 2 | **Restraint — "less but better"** | Dieter Rams; Jony Ive (Apple HIG: clarity, deference, depth); Ethan Marcotte (responsive, lightweight) | One fixed background throw. **Zero `blur(`.** No decoration that doesn't serve. CSS-only, fast, no frameworks. |
+| 2 | **Restraint — "less but better"** | Dieter Rams; Jony Ive (Apple HIG: clarity, deference, depth); Ethan Marcotte (responsive, lightweight) | A CSS-only ivory/blush background with a subtle stitch pattern. **Zero `blur(` and no picture hover motion.** No decoration that doesn't serve. CSS-only, fast, no frameworks. |
 | 3 | **User-centred & usable** | Don Norman, *Design of Everyday Things* (affordances, mental models); Jakob Nielsen (10 usability heuristics); Steve Krug, *Don't Make Me Think* | Clear nav, visible system status (scroll progress, scrollspy), recognition over recall, obvious CTAs. |
 | 4 | **Accessibility & inclusion** | Laura Kalbag, *Accessibility for Everyone*; Tatiana Mac (inclusive design); Eric Meyer & Sara Wachter-Boettcher, *Design for Real Life*; WCAG | AA contrast, keyboard + screen-reader support, honour reduced-motion, design for stress cases, never exclude. |
 | 5 | **Humane — no dark patterns** | Tristan Harris / Center for Humane Technology ("Time Well Spent"); Cennydd Bowles, *Ethics for Designers* | No fake scarcity, no manipulative defaults, no trap CTAs. The "enquire" flow is honest and easy to leave. Respect the visitor's attention. |
@@ -43,8 +43,8 @@ The values below are non-negotiable. Each is attributed to a recognised source s
 
 ## 3. How the ethics show up in this site (non-exhaustive)
 
-- **Honesty:** gallery = only real makes; the background throw is the owner's own blanket; copy says "hand-knitted by hand", never "bespoke".
-- **Restraint:** exact signature pink on header = filter bar = about = footer; zero `blur(`; one fixed photo backdrop.
+- **Honesty:** gallery = only real makes; product photographs appear only in honest content frames, never as a fake product or photographic page backdrop; copy says "hand-knitted by hand", never "bespoke".
+- **Restraint:** exact signature pink on header = filter bar = about = footer; zero `blur(`; a CSS-only background and completely static pictures on hover.
 - **Usability:** skip link, scrollspy nav, scroll-progress bar, back-to-top, lightbox with keyboard + focus return.
 - **Accessibility:** semantic landmarks, labelled controls, `aria-pressed` filters, `role="dialog"` lightbox, visible focus rings, reduced-motion.
 - **Humane:** the Custom Blanket Studio's email/copy actions are transparent; no pressure tactics; deposit/balance wording is truthful.

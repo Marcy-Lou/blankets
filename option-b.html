@@ -82,31 +82,43 @@
   --btn-grad-rev:linear-gradient(135deg,#db66b8,#b45fc0 45%,#9658bd);
   --ul-grad:linear-gradient(90deg,#ff8fd4,#ec5aa8);
   --border-rest:#d63384; --border-hover:#5b1499;
+  --page:#fffaf7; --plum:#2a0a1e; --muted:#65445f; --soft-line:#e8cbdc;
+  --card-shadow:0 16px 40px rgba(74,24,84,.10);
 }
 *{box-sizing:border-box}
-html{scroll-behavior:smooth}
+html{scroll-behavior:smooth;scroll-padding-top:112px}
 body{
   margin:0;
-  font-family:Georgia, 'Times New Roman', serif;
+  font-family:Georgia,"Times New Roman",serif;
   color:var(--ink);
-  background:linear-gradient(180deg,#fbf4f9 0%,#f6dde9 55%,#f3d3e0 100%) fixed;
-  line-height:1.6;
+  background:
+    radial-gradient(circle at 8% 4%,rgba(255,255,255,.98) 0,rgba(255,255,255,0) 34%),
+    radial-gradient(circle at 92% 18%,rgba(243,211,224,.78) 0,rgba(243,211,224,0) 38%),
+    radial-gradient(circle at 50% 100%,rgba(176,138,194,.18) 0,rgba(176,138,194,0) 46%),
+    linear-gradient(135deg,#fffaf7 0%,#fbf4f9 48%,#f8eaf2 100%);
+  background-attachment:fixed;
+  line-height:1.65;
   overflow-x:hidden;
 }
+/* A small inline stitch pattern replaces the removed photographic backdrop. */
 body::after{
-  content:"";position:fixed;inset:0;z-index:9990;pointer-events:none;opacity:.06;
-  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='26' height='18'%3E%3Cg fill='none' stroke='%2333142c' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M3 5 Q8 15 13 5'/%3E%3Cpath d='M14 5 Q19 15 24 5'/%3E%3C/g%3E%3C/svg%3E");
-  background-size:26px 18px;
+  content:"";position:fixed;inset:0;z-index:9990;pointer-events:none;opacity:.045;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='24' viewBox='0 0 32 24'%3E%3Cg fill='none' stroke='%2333142c' stroke-width='1.2' stroke-linecap='round'%3E%3Cpath d='M2 4 Q8 15 14 4 M18 4 Q24 15 30 4 M2 16 Q8 27 14 16 M18 16 Q24 27 30 16'/%3E%3C/g%3E%3C/svg%3E");
+  background-size:32px 24px;
 }
 img{max-width:100%}
-a{color:var(--terra-d)}
-.wrap{max-width:1140px;margin:0 auto;padding:0 20px}
-section{padding:64px 0;position:relative}
-.section-head{text-align:center;max-width:760px;margin:0 auto 36px}
-.section-head h2{font-size:clamp(1.8rem,3.5vw,2.6rem);margin:0 0 8px;color:var(--ink)}
-.section-head p{margin:0;color:#5a2a4f}
+a{color:var(--terra-d);text-underline-offset:4px}
+a:hover{color:var(--plum)}
+button,select{font-family:Georgia,"Times New Roman",serif}
+.wrap{width:min(1180px,calc(100% - 40px));margin:0 auto;padding:0}
+section{padding:88px 0;position:relative;scroll-margin-top:112px}
+.section-head{max-width:720px;margin:0 0 34px;text-align:left}
+.section-head h2{font-size:clamp(2rem,3.6vw,3.25rem);line-height:1.06;letter-spacing:-.035em;margin:0 0 12px;color:var(--plum)}
+.section-head p{margin:0;color:var(--muted);font-size:1.05rem;max-width:650px}
+.eyebrow{font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;color:var(--terra-d);font-weight:700;margin:0 0 12px}
+.eyebrow::before{content:"";display:inline-block;width:28px;height:2px;background:var(--ul-grad);vertical-align:middle;margin-right:10px}
 
-/* ---- signature pink (header = filter bar = about = footer) ---- */
+/* The exact signature-pink layers remain shared by these four elements. */
 .sig-pink{
   background-image:
     linear-gradient(rgba(150,88,189,.18),rgba(140,70,180,.13)),
@@ -118,306 +130,281 @@ section{padding:64px 0;position:relative}
   background-attachment:scroll,scroll;
 }
 
-/* ---- background throw (most protected element) ---- */
-.page-photo-bg{position:fixed;inset:0;z-index:-1;background:url('images/sale-set-1/blanket-7-sale.jpg') center 35%/cover no-repeat;filter:saturate(1.12);-webkit-mask-image:linear-gradient(180deg,rgba(0,0,0,1),rgba(0,0,0,.7));mask-image:linear-gradient(180deg,rgba(0,0,0,1),rgba(0,0,0,.7))}
-
-/* ---- skip link / progress / to-top / cursor glow ---- */
-.skip-link{position:absolute;left:-9999px;top:0;background:#fff;color:var(--ink);padding:10px 16px;z-index:10010;border:2px solid var(--border-rest)}
+/* Chrome */
+.skip-link{position:absolute;left:-9999px;top:0;background:var(--paper);color:var(--plum);padding:10px 16px;z-index:10010;border:2px solid var(--border-rest)}
 .skip-link:focus{left:12px;top:12px}
 .scroll-progress{position:fixed;top:0;left:0;height:4px;width:0;z-index:9999;background:linear-gradient(90deg,#ec5aa8,#d63384);transition:width .1s linear}
-.to-top{position:fixed;bottom:22px;right:22px;z-index:9991;width:52px;height:52px;border-radius:50%;border:2px solid #000;background:var(--btn-grad);color:#000;font-size:1.4rem;cursor:pointer;display:none;align-items:center;justify-content:center;box-shadow:0 4px 0 rgba(0,0,0,.35);overflow:hidden}
+.to-top{position:fixed;bottom:22px;right:22px;z-index:9991;width:50px;height:50px;border-radius:50%;border:2px solid #000;background:var(--btn-grad);color:#000;font-size:1.3rem;cursor:pointer;display:none;align-items:center;justify-content:center;box-shadow:0 4px 0 rgba(0,0,0,.25)}
 .to-top.show{display:flex}
-.to-top::before{content:"";position:absolute;inset:0;background:var(--btn-grad-rev);opacity:0;transition:opacity .35s var(--ease)}
-.to-top:hover::before{opacity:1}
-.to-top span{position:relative;z-index:1}
-.cursor-glow{position:fixed;top:0;left:0;width:320px;height:320px;border-radius:50%;background:radial-gradient(circle,rgba(236,90,168,.18),transparent 70%);pointer-events:none;z-index:9992;transform:translate(-50%,-50%);opacity:0;transition:opacity .4s var(--ease)}
+.site-header{position:sticky;top:0;z-index:9000;padding:10px 0}
+.header-inner{width:min(1180px,calc(100% - 40px));margin:0 auto;display:flex;align-items:center;gap:20px;padding:10px 16px 10px 14px;background:rgba(255,253,252,.93);border:1px solid rgba(255,255,255,.85);border-radius:20px;box-shadow:0 12px 30px rgba(74,24,84,.13)}
+.logo-wrap{display:flex;align-items:center;gap:12px;text-decoration:none;flex:none}
+.logo-wrap img{height:58px;width:auto;display:block;border-radius:12px;border:1px solid var(--soft-line);mix-blend-mode:multiply}
+.brand{display:flex;flex-direction:column;line-height:1.08}
+.brand b{font-size:1.08rem;color:var(--plum);font-weight:bold}
+.brand em{font-style:normal;color:#8e0e56;font-size:.78rem;letter-spacing:.04em;margin-top:4px}
+.nav{margin-left:auto;display:flex;flex-wrap:wrap;gap:4px 14px;align-items:center;justify-content:flex-end}
+.nav a{position:relative;color:var(--plum);text-decoration:none;font-weight:bold;font-size:.88rem;padding:6px 1px;white-space:nowrap}
+.nav a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;background:var(--ul-grad);transform:scaleX(0);transform-origin:left;transition:transform .25s var(--ease)}
+.nav a:hover::after,.nav a.active::after{transform:scaleX(1)}
+.nav a:focus-visible,.logo-wrap:focus-visible{outline:3px solid var(--border-hover);outline-offset:4px;border-radius:4px}
 
-/* ---- buttons (settled standard) ---- */
-.btn{
-  display:inline-flex;align-items:center;justify-content:center;gap:.5em;
-  font-family:Georgia,serif;font-weight:bold;font-size:1rem;color:#000;
-  background:var(--btn-grad);border:2px solid #000;border-radius:999px;
-  padding:.72em 1.5em;cursor:pointer;text-decoration:none;position:relative;overflow:hidden;
-  box-shadow:0 4px 0 rgba(0,0,0,.35),0 6px 14px rgba(90,20,90,.22);
-  transition:transform .25s var(--ease),box-shadow .25s var(--ease);
-}
-.btn::before{content:"";position:absolute;inset:0;background:var(--btn-grad-rev);opacity:0;transition:opacity .35s var(--ease);z-index:0}
-.btn::after{content:"";position:absolute;top:0;left:-60%;width:50%;height:100%;background:linear-gradient(120deg,transparent,rgba(255,255,255,.45),transparent);transform:skewX(-20deg);transition:left .6s var(--ease);z-index:0}
+/* Buttons keep the settled pink/purple standard and black lettering. */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.45em;font-family:Georgia,serif;font-weight:bold;font-size:.98rem;color:#000;background:var(--btn-grad);border:2px solid #000;border-radius:999px;padding:.78em 1.45em;cursor:pointer;text-decoration:none;position:relative;overflow:hidden;box-shadow:0 4px 0 rgba(0,0,0,.28),0 8px 18px rgba(90,20,90,.16);transition:transform .2s var(--ease),box-shadow .2s var(--ease)}
+.btn::before{content:"";position:absolute;inset:0;background:var(--btn-grad-rev);opacity:0;transition:opacity .25s var(--ease);z-index:0}
+.btn::after{content:"";position:absolute;top:0;left:-60%;width:50%;height:100%;background:linear-gradient(120deg,transparent,rgba(255,255,255,.45),transparent);transform:skewX(-20deg);transition:left .45s var(--ease);z-index:0}
 .btn:hover::before{opacity:1}
 .btn:hover::after{left:120%}
 .btn>*{position:relative;z-index:1}
-.btn:hover{transform:translateY(-1px);box-shadow:0 5px 0 rgba(0,0,0,.35),0 8px 18px rgba(90,20,90,.28)}
-.btn:active{transform:translateY(2px);box-shadow:0 2px 0 rgba(0,0,0,.35)}
-.btn:focus-visible{outline:3px solid #5b1499;outline-offset:3px}
+.btn:hover{transform:translateY(-1px);box-shadow:0 5px 0 rgba(0,0,0,.28),0 10px 22px rgba(90,20,90,.2)}
+.btn:active{transform:translateY(2px);box-shadow:0 2px 0 rgba(0,0,0,.28)}
+.btn:focus-visible{outline:3px solid var(--border-hover);outline-offset:3px}
 
-/* ---- header ---- */
-.site-header{position:sticky;top:0;z-index:9000;margin:14px;border-radius:999px;box-shadow:0 8px 26px rgba(120,20,110,.25);transition:box-shadow .3s var(--ease),transform .3s var(--ease);overflow:hidden}
-.site-header::after{content:"";position:absolute;top:0;left:-60%;width:50%;height:100%;background:linear-gradient(120deg,transparent,rgba(255,255,255,.28),transparent);transform:skewX(-20deg);transition:left .7s var(--ease);pointer-events:none}
-.site-header:hover::after{left:120%}
-.header-inner{display:flex;align-items:center;gap:18px;padding:8px 18px 8px 14px}
-.logo-wrap{display:flex;align-items:center;gap:12px;background:transparent;mix-blend-mode:multiply}
-.logo-wrap img{height:58px;width:auto;display:block}
-.brand{display:flex;flex-direction:column;line-height:1.05}
-.brand b{font-size:1.18rem;color:#2a0a1e;font-weight:bold}
-.brand em{font-style:normal;color:#8e0e56;font-size:.92rem}
-.nav{margin-left:auto;display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center}
-.nav a{position:relative;color:#2a0a1e;text-decoration:none;font-weight:bold;font-size:.96rem;padding:4px 2px}
-.nav a::after{content:"";position:absolute;left:0;right:0;bottom:-4px;height:3px;background:var(--ul-grad);transform:scaleX(0);transform-origin:left;transition:transform .3s var(--ease)}
-.nav a:hover::after,.nav a.active::after{transform:scaleX(1)}
-.nav a:focus-visible{outline:3px solid #5b1499;outline-offset:3px;border-radius:4px}
-.site-header.scrolled{box-shadow:0 4px 16px rgba(120,20,110,.3)}
+/* Hero: an editorial split with one real make and no picture motion. */
+.hero{padding:76px 0 70px;overflow:hidden}
+.hero::before{content:"";position:absolute;width:420px;height:420px;border:1px solid rgba(214,51,132,.16);border-radius:50%;right:-180px;top:-180px;pointer-events:none}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(320px,.92fr);gap:64px;align-items:center}
+.hero-copy{min-width:0}
+.hero h1{font-size:clamp(3rem,6vw,5.7rem);line-height:.98;letter-spacing:-.055em;margin:0 0 24px;color:var(--plum);max-width:700px}
+.hero h1 em{font-style:italic;color:var(--terra-d)}
+.hero .lead{font-size:1.12rem;line-height:1.75;color:var(--muted);max-width:580px;margin:0 0 26px}
+.cta{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:28px}
+.trust{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;max-width:540px}
+.chip{display:flex;align-items:center;gap:8px;background:rgba(255,253,252,.72);border:1px solid var(--soft-line);border-radius:12px;padding:10px 12px;font-size:.82rem;color:var(--plum);font-weight:bold}
+.hero-visual{position:relative;margin:0;padding:14px;background:rgba(255,253,252,.72);border:1px solid rgba(214,51,132,.25);border-radius:28px;box-shadow:var(--card-shadow)}
+.hero-visual::before{content:"HANDMADE / UK";position:absolute;right:28px;top:-14px;background:var(--plum);color:#fff;padding:7px 12px;border-radius:999px;font-size:.62rem;letter-spacing:.15em;font-weight:bold}
+.hero-inset{margin:0;overflow:hidden;border-radius:20px;background:var(--blush)}
+.hero-inset img{display:block;width:100%;height:570px;object-fit:cover;border-radius:20px}
+.hero-visual figcaption{display:flex;justify-content:space-between;gap:12px;padding:14px 4px 2px;color:var(--muted);font-size:.78rem}
+.hero-visual figcaption strong{color:var(--plum)}
 
-/* ---- hero ---- */
-.hero{padding-top:48px;text-align:center}
-.hero h1{font-size:clamp(2.2rem,6vw,4rem);margin:0 0 12px;line-height:1.05;background:linear-gradient(90deg,#8e1e6e,#b3127d,#7a2d8b);-webkit-background-clip:text;background-clip:text;color:transparent}
-.hero p.lead{max-width:680px;margin:0 auto 22px;font-size:1.12rem;color:#4a2240}
-.hero .cta{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-bottom:26px}
-.trust{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-bottom:30px}
-.chip{background:rgba(255,255,255,.72);border:2px solid var(--border-rest);border-radius:999px;padding:8px 16px;font-size:.92rem;color:#2a0a1e;font-weight:bold}
-.hero-inset{margin:0 auto;max-width:760px;border-radius:22px;overflow:hidden;box-shadow:0 18px 40px rgba(90,20,90,.28);border:3px solid var(--border-rest);background:#fff}
-.hero-inset img{display:block;width:100%;height:auto}
+/* Collection */
+#collection{background:rgba(255,253,252,.62);border-top:1px solid rgba(214,51,132,.12);border-bottom:1px solid rgba(214,51,132,.12)}
+.collection-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;counter-reset:collection}
+.collection-card{position:relative;background:rgba(255,253,252,.88);border:1px solid var(--soft-line);border-top:3px solid var(--border-rest);border-radius:16px;padding:22px 18px;min-height:220px;box-shadow:0 10px 26px rgba(74,24,84,.07);counter-increment:collection}
+.collection-card::before{content:counter(collection,decimal-leading-zero);display:block;color:var(--terra-d);font-size:.7rem;letter-spacing:.12em;font-weight:bold;margin-bottom:18px}
+.collection-card .emoji{font-size:1.8rem;line-height:1;margin-bottom:16px}
+.collection-card h3{font-size:1.05rem;line-height:1.2;margin:0 0 8px;color:var(--plum)}
+.collection-card p{font-size:.86rem;line-height:1.55;color:var(--muted);margin:0}
+.contact-strip{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:30px}
+.contact-strip::before{content:"THE FULL RANGE / CONTACT SHEETS";grid-column:1/-1;font-size:.7rem;letter-spacing:.16em;color:var(--terra-d);font-weight:bold}
+.contact-strip img{display:block;width:100%;height:250px;object-fit:cover;border:2px solid var(--border-rest);border-radius:16px;background:var(--paper)}
 
-/* ---- collection ---- */
-.collection-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px}
-.collection-card{background:linear-gradient(180deg,rgba(255,255,255,.55),rgba(255,248,252,.62));border:2px solid var(--border-rest);border-radius:18px;padding:22px;text-align:center;color:#2a0a1e;transition:border-color .45s var(--ease),transform .3s var(--ease)}
-.collection-card:hover{border-color:var(--border-hover)}
-.collection-card .emoji{font-size:2.2rem}
-.collection-card h3{margin:.4em 0 .2em;font-size:1.2rem}
-.collection-card p{margin:0;color:#5a2a4f;font-size:.96rem}
-
-/* ---- gallery ---- */
-.gallery-head{text-align:center}
-.gallery-head h2{font-size:clamp(1.8rem,3.5vw,2.6rem);margin:0 0 6px;color:var(--ink)}
-.gallery-sub{text-align:center;max-width:680px;margin:0 auto 18px;color:#5a2a4f}
-.filter-bar{display:flex;flex-wrap:wrap;gap:6px 4px;justify-content:center;align-items:center;border-radius:999px;padding:12px 20px;margin:0 auto 22px;max-width:760px;box-shadow:0 8px 22px rgba(120,20,110,.22);position:relative;overflow:hidden}
-.filter-bar::after{content:"";position:absolute;top:0;left:-60%;width:50%;height:100%;background:linear-gradient(120deg,transparent,rgba(255,255,255,.3),transparent);transform:skewX(-20deg);transition:left .7s var(--ease);pointer-events:none}
-.filter-bar:hover::after{left:120%}
-.filter-btn{background:transparent;border:0;box-shadow:none;color:#000;font-weight:bold;font-family:Georgia,serif;font-size:1rem;cursor:pointer;padding:.45em .85em;position:relative;line-height:1.1}
-.filter-btn::after{content:"";position:absolute;left:.6em;right:.6em;bottom:2px;height:3px;background:var(--ul-grad);transform:scaleX(0);transform-origin:left;transition:transform .3s var(--ease),height .3s var(--ease)}
+/* Gallery */
+#gallery{background:rgba(255,253,252,.76)}
+.gallery-head{max-width:780px}
+.filter-bar.sig-pink{display:flex;flex-wrap:wrap;gap:4px;justify-content:center;align-items:center;border:2px solid var(--border-rest);border-radius:20px;padding:8px;margin:0 0 18px;box-shadow:0 12px 28px rgba(74,24,84,.10)}
+.filter-btn{background:transparent;border:0;box-shadow:none;color:#000;font-weight:bold;font-family:Georgia,serif;font-size:.9rem;cursor:pointer;padding:10px 13px;position:relative;line-height:1.2;min-height:44px}
+.filter-btn::after{content:"";position:absolute;left:13px;right:13px;bottom:5px;height:3px;background:var(--ul-grad);transform:scaleX(0);transform-origin:left;transition:transform .25s var(--ease),height .25s var(--ease)}
 .filter-btn:hover::after,.filter-btn[aria-pressed="true"]::after{transform:scaleX(1)}
-.filter-btn[aria-pressed="true"]:hover::after{height:5px}
-.filter-btn:focus-visible{outline:3px solid #5b1499;outline-offset:3px;border-radius:6px}
-#galleryCount{text-align:center;color:#5a2a4f;font-weight:bold;margin:-6px 0 18px}
-.gallery-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:18px}
-.gallery-item{margin:0;background:transparent;border:0}
-.gallery-item .ph-img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border:3px solid var(--border-rest);border-radius:12px;cursor:pointer;transition:border-color .45s var(--ease);display:block;background:#fff}
-.gallery-item .ph-img:hover,.gallery-item .ph-img:focus-visible{border-color:var(--border-hover)}
-.gallery-item .ph-img:focus-visible{outline:3px solid #5b1499;outline-offset:3px}
-.gallery-item figcaption{background:rgba(18,6,24,.92);color:#fff;font-size:.9rem;padding:9px 12px;border-radius:0 0 12px 12px;margin-top:-6px;position:relative;z-index:1}
+.filter-btn[aria-pressed="true"]::after{height:5px}
+.filter-btn:focus-visible{outline:3px solid var(--border-hover);outline-offset:2px;border-radius:6px}
+.gallery-status{display:flex;justify-content:space-between;align-items:center;gap:16px;margin:0 0 22px;color:var(--muted);font-size:.82rem}
+#galleryCount{margin:0;color:var(--plum);font-weight:bold}
+.gallery-status span{letter-spacing:.06em;text-transform:uppercase;font-size:.68rem}
+.gallery-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;counter-reset:photo}
+.gallery-item{margin:0;background:var(--paper);border:1px solid var(--soft-line);border-radius:18px;overflow:hidden;box-shadow:0 12px 28px rgba(74,24,84,.08);counter-increment:photo}
+.gallery-item .ph-img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border:0;border-radius:0;box-shadow:none;cursor:pointer;background:var(--blush)}
+.gallery-item .ph-img:focus-visible{outline:3px solid var(--border-hover);outline-offset:-3px}
+.gallery-item figcaption{display:block;padding:17px 18px 18px;color:var(--plum);font-size:.9rem;line-height:1.5;background:var(--paper)}
+.gallery-item figcaption::before{content:counter(photo,decimal-leading-zero);display:block;color:var(--terra-d);font-size:.68rem;letter-spacing:.13em;font-weight:bold;margin-bottom:7px}
+.photo-action{display:block;margin-top:12px;color:var(--terra-d);font-size:.72rem;font-weight:bold;letter-spacing:.06em;text-transform:uppercase}
 
-/* ---- range ---- */
-.range-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:20px}
-.range-item{margin:0;background:linear-gradient(180deg,rgba(255,255,255,.55),rgba(255,248,252,.62));border:2px solid var(--border-rest);border-radius:16px;overflow:hidden;transition:border-color .45s var(--ease),transform .3s var(--ease)}
-.range-item:hover{border-color:var(--border-hover)}
-.range-item .ph{position:relative;aspect-ratio:4/3;background-size:cover;background-position:center;border-bottom:3px solid var(--border-rest);transition:border-color .45s var(--ease)}
-.range-item:hover .ph{border-color:var(--border-hover)}
-.range-item .ph::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(176,138,194,.18),rgba(176,138,194,.42))}
-.range-item figcaption{padding:14px 16px;color:#2a0a1e;text-align:center}
-.range-item figcaption h3{margin:0 0 4px;font-size:1.12rem}
-.range-item .range-price{margin:0;font-weight:bold;color:#8a4482}
+/* Range */
+#range{background:rgba(243,211,224,.24);border-top:1px solid rgba(214,51,132,.12);border-bottom:1px solid rgba(214,51,132,.12)}
+.range-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.range-item{margin:0;background:var(--paper);border:1px solid var(--soft-line);border-radius:17px;overflow:hidden;box-shadow:0 10px 26px rgba(74,24,84,.07)}
+.range-item .range-img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;background:var(--blush);border-bottom:2px solid var(--border-rest)}
+.range-item figcaption{padding:16px 16px 18px}
+.range-item figcaption h3{font-size:1rem;line-height:1.2;margin:0 0 7px;color:var(--plum)}
+.range-item .range-price{margin:0;color:var(--terra-d);font-weight:bold;font-size:.88rem}
 
-/* ---- pricing table ---- */
-.table-wrap{overflow-x:auto;border:2px solid var(--border-rest);border-radius:16px;background:linear-gradient(180deg,rgba(255,255,255,.6),rgba(255,248,252,.66))}
-table{width:100%;border-collapse:collapse;min-width:520px}
-th,td{padding:14px 16px;text-align:left;border-bottom:1px solid var(--line)}
-thead th{background:rgba(214,51,132,.12);color:#2a0a1e}
-tbody tr:last-child td{border-bottom:0}
-td.price{font-weight:bold;color:#8a4482;white-space:nowrap}
+/* Pricing and process */
+#pricing{background:rgba(255,253,252,.64)}
+.table-wrap{overflow-x:auto;border:1px solid var(--soft-line);border-radius:20px;background:var(--paper);box-shadow:var(--card-shadow)}
+table{width:100%;border-collapse:collapse;min-width:650px;font-size:.94rem}
+th{background:var(--plum);color:#fff;text-align:left;padding:16px 18px;font-family:Georgia,serif;font-weight:bold}
+td{padding:15px 18px;border-top:1px solid var(--soft-line);vertical-align:middle}
+tbody tr:nth-child(even){background:#fbf4f9}
+td.price{font-weight:bold;color:var(--terra-d);white-space:nowrap}
+td:first-child{font-weight:bold;color:var(--plum)}
+#process{background:rgba(255,253,252,.62)}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;}
+.step{position:relative;background:var(--paper);border:1px solid var(--soft-line);border-radius:18px;padding:24px 20px;box-shadow:0 10px 26px rgba(74,24,84,.07);}
+.step .num{display:flex;align-items:center;justify-content:center;width:42px;height:42px;border-radius:50%;background:var(--plum);color:#fff;font-weight:bold;border:2px solid var(--plum);margin-bottom:20px;font-size:1rem}
+.step h3{font-size:1.08rem;margin:0 0 8px;color:var(--plum)}
+.step p{font-size:.9rem;color:var(--muted);margin:0}
 
-/* ---- process steps ---- */
-.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px}
-.step{background:linear-gradient(180deg,rgba(255,255,255,.55),rgba(255,248,252,.62));border:2px solid var(--border-rest);border-radius:16px;padding:22px;transition:border-color .45s var(--ease)}
-.step:hover{border-color:var(--border-hover)}
-.step .num{display:inline-flex;align-items:center;justify-content:center;width:42px;height:42px;border-radius:50%;background:var(--btn-grad);color:#000;font-weight:bold;border:2px solid #000;margin-bottom:10px}
-.step h3{margin:0 0 6px;font-size:1.15rem;color:#2a0a1e}
-.step p{margin:0;color:#5a2a4f}
+/* Presentation */
+#presentation{background:rgba(243,211,224,.24)}
+.presentation-grid{display:grid;grid-template-columns:1fr 1fr;gap:54px;align-items:center}
+.presentation-copy .section-head{margin-bottom:20px}
+.presentation-list{list-style:none;padding:0;margin:22px 0 0;display:grid;gap:10px}
+.presentation-list li{position:relative;padding-left:28px;color:var(--plum);font-size:.94rem}
+.presentation-list li::before{content:"✓";position:absolute;left:0;top:0;width:20px;height:20px;border-radius:50%;background:var(--blush);color:var(--terra-d);font-size:.75rem;font-weight:bold;display:flex;align-items:center;justify-content:center}
+.feature-figure{margin:0;background:var(--paper);border:1px solid var(--soft-line);border-radius:22px;padding:14px;box-shadow:var(--card-shadow)}
+.feature-img{display:block;width:100%;height:390px;object-fit:cover;border-radius:15px;border:2px solid var(--border-rest);background:var(--blush)}
+.feature-figure figcaption{padding:14px 4px 2px}
+.feature-chip{display:inline-block;background:var(--plum);color:#fff;padding:8px 13px;border-radius:999px;font-weight:bold;font-size:.78rem}
 
-/* ---- presentation ---- */
-.feature-figure{margin:0 auto;max-width:820px;background:linear-gradient(180deg,rgba(255,255,255,.55),rgba(255,248,252,.62));border:2px solid var(--border-rest);border-radius:20px;padding:18px;box-shadow:0 14px 34px rgba(90,20,90,.2);transition:border-color .45s var(--ease)}
-.feature-figure:hover{border-color:var(--border-hover)}
-.feature-img{width:100%;height:auto;border:3px solid var(--border-rest);border-radius:14px;display:block;background:#fff}
-.feature-chip{display:inline-block;margin-top:14px;background:rgba(18,6,24,.9);color:#fff;padding:8px 16px;border-radius:999px;font-weight:bold;font-size:.95rem}
+/* About */
+#about{background:rgba(255,253,252,.62)}
+.about-card.sig-pink{display:grid;grid-template-columns:1fr 1fr;gap:14px;padding:14px;border:2px solid var(--border-rest);border-radius:26px;box-shadow:var(--card-shadow)}
+.about-copy{background:rgba(255,253,252,.93);border-radius:17px;padding:32px;color:var(--plum)}
+.about-copy h2{font-size:clamp(1.8rem,3vw,2.7rem);line-height:1.08;letter-spacing:-.035em;margin:0 0 16px;color:var(--plum)}
+.about-copy p{color:var(--muted);margin:0 0 14px}
+.about-copy p:last-child{margin-bottom:0}
+.about-photo{display:block;width:100%;height:100%;min-height:330px;object-fit:cover;border:2px solid var(--border-rest);border-radius:17px;background:var(--blush)}
 
-/* ---- about ---- */
-.about-card{color:#000;border:2px solid var(--border-rest);border-radius:20px;padding:30px;display:grid;grid-template-columns:1fr 1fr;gap:26px;align-items:center;box-shadow:0 14px 34px rgba(90,20,90,.25);transition:border-color .45s var(--ease)}
-.about-card:hover{border-color:var(--border-hover)}
-.about-card h2{margin:0 0 10px;color:#000}
-.about-card p{color:#1c0716;margin:0 0 12px}
-.about-photo{width:100%;height:auto;border:3px solid var(--border-rest);border-radius:14px;display:block;background:#fff}
-.contact-strip{display:flex;gap:16px;margin-top:22px;flex-wrap:wrap}
-.contact-strip img{flex:1 1 280px;border:3px solid var(--border-rest);border-radius:14px;background:#fff}
-
-/* ---- faq ---- */
-.faq-list{display:grid;gap:14px;max-width:860px;margin:0 auto}
-details.faq{background:linear-gradient(135deg,rgba(150,88,189,.12),rgba(180,95,192,.16));border:2px solid var(--border-rest);border-radius:14px;padding:4px 18px;transition:border-color .45s var(--ease)}
-details.faq:hover{border-color:var(--border-hover)}
-details.faq[open]{border-color:var(--border-hover)}
-details.faq summary{list-style:none;cursor:pointer;font-weight:bold;color:#2a0a1e;padding:14px 0;display:flex;justify-content:space-between;align-items:center;gap:12px}
+/* FAQ */
+#faq{background:rgba(243,211,224,.22);border-top:1px solid rgba(214,51,132,.12);border-bottom:1px solid rgba(214,51,132,.12)}
+.faq-list{display:grid;gap:12px;max-width:900px;margin:0 auto}
+details.faq{background:var(--paper);border:1px solid var(--soft-line);border-radius:15px;padding:4px 20px;box-shadow:0 8px 20px rgba(74,24,84,.05)}
+details.faq summary{list-style:none;cursor:pointer;font-weight:bold;color:var(--plum);padding:17px 0;display:flex;justify-content:space-between;align-items:center;gap:12px}
 details.faq summary::-webkit-details-marker{display:none}
-details.faq summary .marker{font-size:1.3rem;line-height:1;transition:transform .3s var(--ease)}
+details.faq summary .marker{font-size:1.35rem;line-height:1;color:var(--terra-d);transition:transform .2s var(--ease)}
 details.faq[open] summary .marker{transform:rotate(45deg)}
-details.faq p{margin:0 0 16px;color:#3a1630}
+details.faq p{margin:0 0 18px;color:var(--muted);font-size:.94rem;max-width:760px}
 
-/* ---- delivery ---- */
-.delivery-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px;margin-bottom:34px}
-.dcard{background:linear-gradient(180deg,rgba(255,255,255,.55),rgba(255,248,252,.62));border:2px solid var(--border-rest);border-radius:16px;padding:20px;transition:border-color .45s var(--ease)}
-.dcard:hover{border-color:var(--border-hover)}
-.dcard h3{margin:0 0 8px;color:#2a0a1e;font-size:1.12rem}
-.dcard p{margin:0;color:#5a2a4f;font-size:.95rem}
-.dcard a{color:var(--terra-d);font-weight:bold}
-.journey{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
-.jstep{background:linear-gradient(180deg,rgba(255,255,255,.55),rgba(255,248,252,.62));border:2px solid var(--border-rest);border-radius:16px;padding:22px;text-align:center;transition:border-color .45s var(--ease)}
-.jstep:hover{border-color:var(--border-hover)}
-.jnum{display:inline-flex;align-items:center;justify-content:center;width:48px;height:48px;border-radius:50%;background:var(--btn-grad);color:#000;font-weight:bold;border:2px solid #000;margin-bottom:10px}
-.jstep h3{margin:0 0 6px;font-size:1.08rem;color:#2a0a1e}
-.jstep p{margin:0;color:#5a2a4f;font-size:.95rem}
+/* Delivery */
+#delivery{background:rgba(255,253,252,.64)}
+.delivery-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-bottom:52px}
+.dcard{background:var(--paper);border:1px solid var(--soft-line);border-radius:17px;padding:22px;box-shadow:0 10px 26px rgba(74,24,84,.06)}
+.dcard h3{font-size:1.05rem;margin:0 0 9px;color:var(--plum)}
+.dcard p{font-size:.89rem;color:var(--muted);margin:0}
+.journey{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.jstep{background:var(--plum);color:#fff;border-radius:17px;padding:22px;box-shadow:0 10px 26px rgba(74,24,84,.12)}
+.jnum{display:flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:50%;background:var(--blush);color:var(--plum);font-weight:bold;margin-bottom:18px}
+.jstep h3{font-size:1rem;line-height:1.25;margin:0 0 8px;color:#fff}
+.jstep p{font-size:.84rem;line-height:1.55;color:#f3d3e0;margin:0}
 
-/* ---- order / custom blanket studio ---- */
-.order-card{color:#000;border:2px solid var(--border-rest);border-radius:22px;padding:30px;box-shadow:0 16px 40px rgba(90,20,90,.28);transition:border-color .45s var(--ease)}
-.order-card:hover{border-color:var(--border-hover)}
-.order-card h2{margin:0 0 8px;color:#000;text-align:center}
-.order-card .order-intro{text-align:center;color:#1c0716;max-width:640px;margin:0 auto 22px}
-.studio{background:rgba(255,255,255,.62);border:2px solid var(--border-rest);border-radius:18px;padding:24px;margin-bottom:26px}
-.studio h3{margin:0 0 16px;color:#2a0a1e;text-align:center}
-.studio-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
-.studio-control{display:flex;flex-direction:column;gap:6px}
-.studio-control label{font-weight:bold;color:#2a0a1e}
-.studio-control select{min-height:48px;font-family:Georgia,serif;font-size:1rem;padding:10px 12px;border:2px solid var(--border-rest);border-radius:10px;background:#fff;color:#2a0a1e}
-.studio-control select:focus-visible{outline:3px solid #5b1499;outline-offset:2px}
-.studio-totals{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:20px;text-align:center}
-.studio-totals .total-box{background:rgba(18,6,24,.06);border:2px solid var(--border-rest);border-radius:12px;padding:14px}
-.studio-totals .total-box .label{font-size:.82rem;color:#5a2a4f;font-weight:bold}
-.studio-totals .total-box .value{font-size:1.5rem;font-weight:bold;color:#8a4482}
+/* Order / Custom Blanket Studio */
+#order{background:rgba(243,211,224,.24);padding-bottom:96px}
+.order-card.sig-pink{border:2px solid var(--border-rest);border-radius:28px;padding:18px;box-shadow:var(--card-shadow);color:var(--plum)}
+.order-card .order-eyebrow{text-align:center;color:var(--plum)}
+.order-card>h2{text-align:center;font-size:clamp(2rem,3.5vw,3rem);letter-spacing:-.035em;margin:12px 0 8px;color:var(--plum)}
+.order-intro{text-align:center;color:var(--plum);max-width:650px;margin:0 auto 24px}
+.studio{background:rgba(255,253,252,.95);border:1px solid rgba(255,255,255,.9);border-radius:20px;padding:28px;box-shadow:0 12px 28px rgba(74,24,84,.10)}
+.studio h3{margin:0 0 22px;color:var(--plum);text-align:center;font-size:1.45rem}
+.studio-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.studio-control{display:flex;flex-direction:column;gap:7px}
+.studio-control label{font-weight:bold;color:var(--plum);font-size:.88rem}
+.studio-control select{min-height:50px;font-family:Georgia,serif;font-size:.95rem;padding:10px 12px;border:2px solid var(--border-rest);border-radius:10px;background:#fff;color:var(--plum);width:100%}
+.studio-control select:focus-visible{outline:3px solid var(--border-hover);outline-offset:2px}
+.studio-totals{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:22px;text-align:center}
+.studio-totals .total-box{background:#fbf4f9;border:1px solid var(--soft-line);border-radius:14px;padding:15px}
+.studio-totals .total-box .label{font-size:.76rem;color:var(--muted);font-weight:bold}
+.studio-totals .total-box .value{font-size:1.45rem;font-weight:bold;color:var(--terra-d);margin-top:4px}
+#studioBlanket{text-align:center;font-weight:bold;color:var(--terra-d);margin:16px 0 0;min-height:1.4em}
 .studio-actions{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin-top:20px}
-#studioBlanket{text-align:center;font-weight:bold;color:#8a4482;margin:14px 0 0;min-height:1.4em}
-.order-steps{display:flex;flex-direction:column;justify-content:center;text-align:center;gap:16px;margin:0 0 22px}
-.ostep{background:linear-gradient(180deg,rgba(255,255,255,.55),rgba(255,248,252,.62));border:2px solid var(--border-rest);border-radius:16px;padding:18px 20px;display:flex;flex-direction:column;justify-content:center;text-align:center;transition:border-color .45s var(--ease)}
-.ostep:hover{border-color:var(--border-hover)}
-.ostep .step-emoji{font-size:1.8rem}
-.ostep h3{margin:.2em 0 .2em;font-size:1.12rem;color:#2a0a1e}
-.ostep p{margin:0;color:#5a2a4f;font-size:.95rem}
-.email-note{text-align:center;color:#000;font-weight:bold;margin:6px 0 0}
+.order-steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:22px 0}
+.ostep{background:rgba(255,253,252,.93);border:1px solid rgba(255,255,255,.9);border-radius:15px;padding:18px;text-align:center;display:flex;flex-direction:column;justify-content:center}
+.ostep .step-emoji{font-size:1.5rem}
+.ostep h3{font-size:1rem;margin:8px 0 5px;color:var(--plum)}
+.ostep p{font-size:.82rem;color:var(--muted);margin:0}
+.email-note{text-align:center;color:var(--plum);font-weight:bold;margin:0;background:rgba(255,253,252,.90);border-radius:12px;padding:12px 16px;font-size:.86rem}
+.email-note a{color:var(--terra-d)}
 
-/* ---- footer ---- */
-footer{color:#2a0a1e;border-top:2px solid var(--border-rest);margin-top:40px;position:relative;overflow:hidden}
-footer::before{content:"";position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,transparent,var(--ul-grad),transparent)}
-.footer-inner{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:26px;padding:38px 20px 18px}
-footer h3{margin:0 0 10px;font-size:1.1rem}
-.footer-col ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}
-.footer-col a{color:#2a0a1e;text-decoration:none;font-weight:bold}
+/* Footer */
+footer.sig-pink{padding:22px 0 26px;margin-top:0;border-top:2px solid var(--border-rest)}
+.footer-inner{width:min(1180px,calc(100% - 40px));margin:0 auto;display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:28px;padding:30px;background:rgba(255,253,252,.93);border:1px solid rgba(255,255,255,.9);border-radius:20px;color:var(--plum)}
+.footer-col h3{margin:0 0 12px;font-size:1.05rem;color:var(--plum)}
+.footer-col p{font-size:.88rem;color:var(--muted);margin:0 0 10px}
+.footer-col ul{list-style:none;margin:0;padding:0;display:grid;gap:7px}
+.footer-col a{color:var(--plum);text-decoration:none;font-weight:bold;font-size:.86rem}
 .footer-col a:hover{text-decoration:underline}
-.smallprint{padding:14px 20px 30px;text-align:center;font-size:.86rem;color:#3a1630}
-.smallprint a{color:#2a0a1e}
+.smallprint{width:min(1180px,calc(100% - 40px));margin:14px auto 0;padding:12px 18px;text-align:center;font-size:.78rem;color:var(--plum);background:rgba(255,253,252,.85);border-radius:12px}
+.smallprint p{margin:0}
 
-/* ---- lightbox ---- */
-.lightbox{position:fixed;inset:0;z-index:10000;display:none;align-items:center;justify-content:center;flex-direction:column;background:rgba(10,4,12,.92);padding:20px}
+/* Lightbox: the photograph stays perfectly still, including on hover. */
+.lightbox{position:fixed;inset:0;z-index:10000;display:none;align-items:center;justify-content:center;flex-direction:column;background:rgba(20,8,20,.95);padding:24px}
 .lightbox.open{display:flex}
-.lightbox-img{width:96vw;max-width:1100px;max-height:86vh;object-fit:contain;border:3px solid var(--border-rest);background:#fff;border-radius:8px}
-.lb-close{position:absolute;top:16px;right:18px;width:46px;height:46px;border-radius:50%;border:2px solid #000;background:var(--btn-grad);color:#000;font-size:1.4rem;font-weight:bold;cursor:pointer;display:flex;align-items:center;justify-content:center;overflow:hidden}
-.lb-close::before{content:"";position:absolute;inset:0;background:var(--btn-grad-rev);opacity:0;transition:opacity .35s var(--ease)}
-.lb-close:hover::before{opacity:1}
-.lb-close span{position:relative;z-index:1}
-.lb-prev,.lb-next{position:absolute;top:50%;transform:translateY(-50%);width:52px;height:52px;border-radius:50%;border:2px solid #000;background:var(--btn-grad);color:#000;font-size:1.6rem;font-weight:bold;cursor:pointer;display:flex;align-items:center;justify-content:center;overflow:hidden}
-.lb-prev::before,.lb-next::before{content:"";position:absolute;inset:0;background:var(--btn-grad-rev);opacity:0;transition:opacity .35s var(--ease)}
-.lb-prev:hover::before,.lb-next:hover::before{opacity:1}
-.lb-prev span,.lb-next span{position:relative;z-index:1}
-.lb-prev{left:18px}.lb-next{right:18px}
-.lb-counter{color:#fff;font-weight:bold;margin-top:12px}
-.lb-caption{color:#fff;text-align:center;max-width:680px;margin-top:6px}
-.lb-enquire{margin-top:14px}
-
-/* ---- toast ---- */
-.toast{position:fixed;left:50%;bottom:30px;transform:translateX(-50%) translateY(20px);background:rgba(18,6,24,.95);color:#fff;padding:14px 22px;border-radius:999px;font-weight:bold;z-index:10010;opacity:0;pointer-events:none;transition:opacity .3s var(--ease),transform .3s var(--ease);border:2px solid var(--border-rest)}
+.lightbox-img{display:block;width:auto;max-width:min(1100px,90vw);max-height:72vh;object-fit:contain;border:3px solid var(--border-rest);background:#fff;border-radius:12px}
+.lb-close,.lb-prev,.lb-next{position:absolute;z-index:2;width:48px;height:48px;border-radius:50%;border:2px solid #000;background:var(--btn-grad);color:#000;font-size:1.4rem;font-weight:bold;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.lb-close{top:18px;right:18px}
+.lb-prev{left:18px;top:50%;transform:translateY(-50%)}
+.lb-next{right:18px;top:50%;transform:translateY(-50%)}
+.lb-close:focus-visible,.lb-prev:focus-visible,.lb-next:focus-visible,.lb-enquire:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.lb-counter{color:#fff;font-weight:bold;margin-top:14px;font-size:.85rem}
+.lb-caption{color:#fff;text-align:center;max-width:760px;margin:6px 0 0;font-size:.95rem}
+.lb-enquire{margin-top:16px}
+.toast{position:fixed;left:50%;bottom:30px;transform:translateX(-50%) translateY(20px);background:var(--plum);color:#fff;padding:14px 22px;border-radius:999px;font-weight:bold;z-index:10010;opacity:0;pointer-events:none;transition:opacity .2s var(--ease),transform .2s var(--ease);border:2px solid var(--border-rest);max-width:calc(100% - 32px);text-align:center}
 .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
 
-/* ---- reveal ---- */
-.reveal{opacity:0;transform:translateY(24px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
-.reveal.in{opacity:1;transform:none}
-
-/* ---- responsive ---- */
-@media (max-width:820px){
-  .logo-wrap img{height:48px}
-  .header-inner{flex-wrap:wrap;gap:10px}
-  .nav{width:100%;justify-content:center;margin-left:0}
-  .about-card{grid-template-columns:1fr}
-  .studio-totals{grid-template-columns:1fr}
-  .footer-inner{grid-template-columns:1fr}
+@media(max-width:1050px){
+  .collection-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .range-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .steps,.journey,.order-steps{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .hero .wrap{gap:36px}
+  .hero-inset img{height:500px}
+  .nav{gap:3px 10px}
+  .nav a{font-size:.82rem}
 }
-@media (prefers-reduced-motion:reduce){
-  html{scroll-behavior:auto}
-  .reveal{opacity:1!important;transform:none!important;transition:none!important}
-  .btn::after,.site-header::after,.filter-bar::after{display:none}
-  .cursor-glow{display:none}
-  *{animation:none!important}
-}
-
-/* ===== Design 2 merge: 03 Dark Luxe chrome =====
-   Content, the Custom Blanket Studio, the exact .sig-pink layers and the
-   protected .page-photo-bg rule are deliberately left untouched. This layer
-   borrows 03's final liked visual language: a pale fixed pink wash, floating
-   pink pill chrome, translucent section washes and crisp photo/card depth. */
-body{
-  background:
-    radial-gradient(1000px 620px at 85% -5%,rgba(255,110,190,.20),transparent 60%),
-    radial-gradient(900px 700px at -10% 35%,rgba(232,41,168,.16),transparent 60%),
-    linear-gradient(180deg,#fff7fb 0%,#fdeef6 34%,#fbd9ec 68%,#f6c3e3 100%);
-  background-attachment:fixed;
-}
-.site-header{
-  top:10px;
-  margin:10px auto 0;
-  width:calc(100% - 20px);
-  max-width:1180px;
-  border:2px solid #d63384;
-  box-shadow:0 16px 40px rgba(180,50,120,.26),inset 0 1px 0 rgba(255,255,255,.65);
-}
-.site-header.scrolled{
-  box-shadow:0 20px 46px rgba(180,50,120,.30),inset 0 1px 0 rgba(255,255,255,.65);
-}
-.filter-bar{
-  position:sticky;
-  top:96px;
-  z-index:8000;
-  margin:22px auto;
-  border:2px solid #d63384;
-  box-shadow:0 16px 40px rgba(180,50,120,.26),inset 0 1px 0 rgba(255,255,255,.65),inset 0 -10px 22px rgba(214,51,132,.14);
-}
-html{scroll-padding-top:120px}
-section[id]{scroll-margin-top:120px}
-#collection,#pricing,#presentation,#delivery{
-  background-image:linear-gradient(rgba(167,110,205,.07),rgba(150,88,189,.05)),linear-gradient(180deg,rgba(255,255,255,.55),rgba(255,248,252,.62));
-}
-#faq{background-image:linear-gradient(180deg,rgba(255,255,255,.42),rgba(255,248,252,.50))}
-.collection-card,.range-item,.step,.table-wrap,.feature-figure,.about-card,.order-card,.dcard,.jstep,.studio,.ostep,details.faq{
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 4px 0 rgba(62,36,56,.07),0 18px 38px rgba(150,88,189,.20);
-}
-.gallery-item .ph-img,.feature-img,.about-photo,.contact-strip img,.lightbox-img{
-  border:3px solid #d63384;
-  border-radius:16px;
-  box-shadow:0 12px 26px rgba(62,36,56,.30);
-}
-.gallery-item .ph-img:hover,.gallery-item .ph-img:focus-visible,.feature-img:hover,.about-photo:hover,.contact-strip img:hover,.lightbox-img:hover{border-color:#5b1499}
-.range-item .ph{
-  border:3px solid #d63384;
-  border-radius:12px 12px 0 0;
-  box-shadow:0 12px 26px rgba(62,36,56,.30);
-}
-/* The gallery remains visually still: no lift, tilt or zoom on hover/focus. */
-.gallery-item.reveal.in:hover,.gallery-item.reveal.in:focus-within,.gallery-item .ph-img:hover,.gallery-item .ph-img:focus-visible{transform:none}
 @media(max-width:820px){
-  .site-header{border-radius:28px}
-  .filter-bar{top:140px}
-  html{scroll-padding-top:160px}
-  section[id]{scroll-margin-top:160px}
+  html{scroll-padding-top:150px}
+  section{padding:64px 0;scroll-margin-top:150px}
+  .wrap,.header-inner,.footer-inner,.smallprint{width:min(100% - 32px,1180px)}
+  .site-header{padding:7px 0}
+  .header-inner{flex-wrap:wrap;gap:8px 14px;padding:9px 12px;border-radius:16px}
+  .logo-wrap img{height:48px}
+  .nav{width:100%;margin-left:0;justify-content:flex-start;gap:3px 12px}
+  .nav a{font-size:.8rem;padding:5px 0}
+  .hero{padding:52px 0}
+  .hero .wrap{grid-template-columns:1fr;gap:34px}
+  .hero h1{font-size:clamp(2.8rem,10vw,4.6rem)}
+  .hero-inset img{height:520px}
+  .collection-grid,.range-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .gallery-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+  .gallery-item .ph-img{height:auto}
+  .presentation-grid,.about-card.sig-pink{grid-template-columns:1fr;gap:20px}
+  .about-photo{min-height:300px;max-height:420px}
+  .feature-img{height:340px}
+  .delivery-cards{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .studio-grid{grid-template-columns:1fr}
+  .studio-totals{grid-template-columns:1fr}
+  .filter-bar.sig-pink{position:relative;top:auto}
+  .footer-inner{grid-template-columns:1fr 1fr;padding:24px}
+  .footer-col:first-child{grid-column:1/-1}
 }
+@media(max-width:520px){
+  .wrap,.header-inner,.footer-inner,.smallprint{width:calc(100% - 24px)}
+  section{padding:52px 0}
+  .hero h1{font-size:2.85rem}
+  .hero .lead{font-size:1rem}
+  .cta{display:grid;grid-template-columns:1fr}
+  .cta .btn{width:100%}
+  .trust{grid-template-columns:1fr}
+  .hero-inset img{height:430px}
+  .hero-visual figcaption{display:block}
+  .hero-visual figcaption span{display:block;margin-top:5px}
+  .collection-grid,.range-grid,.gallery-grid,.steps,.journey,.order-steps,.delivery-cards{grid-template-columns:1fr}
+  .gallery-item .ph-img{height:auto}
+  .contact-strip{grid-template-columns:1fr}
+  .contact-strip img{height:220px}
+  .gallery-status{display:block}
+  .gallery-status span{display:block;margin-top:6px}
+  .studio{padding:20px 16px}
+  .studio-actions{display:grid;grid-template-columns:1fr}
+  .studio-actions .btn{width:100%}
+  .footer-inner{grid-template-columns:1fr;padding:20px}
+  .footer-col:first-child{grid-column:auto}
+  .lightbox{padding:16px 10px}
+  .lightbox-img{max-width:94vw;max-height:66vh}
+  .lb-prev{left:8px}.lb-next{right:8px}
+  .lb-close{top:10px;right:10px}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .btn:hover,.btn:active{transform:none}
+}
+
 </style>
 </head>
 <body id="top">
-<div class="page-photo-bg" aria-hidden="true"></div>
 <a class="skip-link" href="#main">Skip to main content</a>
 <div class="scroll-progress" aria-hidden="true"></div>
 <button class="to-top" id="toTop" aria-label="Back to top"><span>↑</span></button>
-<div class="cursor-glow" id="cursorGlow" aria-hidden="true"></div>
 
 <header class="site-header sig-pink">
   <div class="header-inner">
@@ -443,20 +430,26 @@ section[id]{scroll-margin-top:120px}
   <!-- HERO -->
   <section class="hero" id="hero">
     <div class="wrap">
-      <h1>Chunky blankets, knitted by hand</h1>
-      <p class="lead">Hello, I'm Marcy-Lou. Every blanket and throw here is hand-knitted by hand in the UK — no machines, no needles, just warm wool and patient fingers. Made to order and posted straight to your door.</p>
-      <div class="cta">
-        <a class="btn" href="#order">💗 Commission a blanket</a>
-        <a class="btn" href="#gallery">📸 See the gallery</a>
+      <div class="hero-copy">
+        <div class="eyebrow">Small-batch · Hand-knitted in the UK</div>
+        <h1>Chunky blankets, <em>knitted by hand</em></h1>
+        <p class="lead">Hello, I'm Marcy-Lou. Every blanket and throw here is hand-knitted by hand in the UK — no machines, no needles, just warm wool and patient fingers. Made to order and posted straight to your door.</p>
+        <div class="cta">
+          <a class="btn" href="#order">💗 Commission a blanket</a>
+          <a class="btn" href="#gallery">📸 See the gallery</a>
+        </div>
+        <div class="trust">
+          <span class="chip">🧶 Knitted by bare hands</span>
+          <span class="chip">🇬🇧 Made in the UK</span>
+          <span class="chip">🚚 Royal Mail tracked</span>
+          <span class="chip">💌 Custom orders welcome</span>
+        </div>
       </div>
-      <div class="trust">
-        <span class="chip">🧶 Knitted by bare hands</span>
-        <span class="chip">🇬🇧 Made in the UK</span>
-        <span class="chip">🚚 Royal Mail tracked</span>
-        <span class="chip">💌 Custom orders welcome</span>
-      </div>
-      <figure class="hero-inset tilt">
-        <img src="images/sale-set-1/blanket-7-sale.jpg" alt="A hand-knitted two-tone pink chunky blanket with lemon pinstripes" width="775" height="1100">
+      <figure class="hero-visual">
+        <div class="hero-inset">
+          <img src="images/sale-set-1/blanket-7-sale.jpg" alt="A hand-knitted two-tone pink chunky blanket with lemon pinstripes" width="775" height="1100">
+        </div>
+        <figcaption><strong>The pink &amp; lemon throw</strong><span>A real make, made to order</span></figcaption>
       </figure>
     </div>
   </section>
@@ -464,16 +457,16 @@ section[id]{scroll-margin-top:120px}
   <!-- COLLECTION -->
   <section id="collection">
     <div class="wrap">
-      <div class="section-head">
+      <div class="section-head"><div class="eyebrow">01 / The collection</div>
         <h2>🛏️ The Collection</h2>
         <p>A range of hand-knitted makes for cots, sofas, beds and gifts — each one knitted to order in the colours you choose.</p>
       </div>
       <div class="collection-grid">
-        <div class="collection-card tilt"><div class="emoji">👶</div><h3>Baby &amp; Pram</h3><p>Snuggly little blankets for prams, cribs and belly-time.</p></div>
-        <div class="collection-card tilt"><div class="emoji">🛏️</div><h3>Cot &amp; Belly-Time</h3><p>Soft, safe play mats and cot-sized knits.</p></div>
-        <div class="collection-card tilt"><div class="emoji">🛋️</div><h3>Throws</h3><p>Standard, queen and king luxury throws for the sofa and bed.</p></div>
-        <div class="collection-card tilt"><div class="emoji">🎁</div><h3>Gift Presentation</h3><p>Folded, ribboned and boxed for a ready-to-give present.</p></div>
-        <div class="collection-card tilt"><div class="emoji">🎨</div><h3>Custom Orders</h3><p>Your colours, your size, your theme — quoted by email.</p></div>
+        <div class="collection-card"><div class="emoji">👶</div><h3>Baby &amp; Pram</h3><p>Snuggly little blankets for prams, cribs and belly-time.</p></div>
+        <div class="collection-card"><div class="emoji">🛏️</div><h3>Cot &amp; Belly-Time</h3><p>Soft, safe play mats and cot-sized knits.</p></div>
+        <div class="collection-card"><div class="emoji">🛋️</div><h3>Throws</h3><p>Standard, queen and king luxury throws for the sofa and bed.</p></div>
+        <div class="collection-card"><div class="emoji">🎁</div><h3>Gift Presentation</h3><p>Folded, ribboned and boxed for a ready-to-give present.</p></div>
+        <div class="collection-card"><div class="emoji">🎨</div><h3>Custom Orders</h3><p>Your colours, your size, your theme — quoted by email.</p></div>
       </div>
       <div class="contact-strip" aria-label="A peek at the full range">
         <img src="images/contact-sheet-1.jpg" alt="Contact sheet of hand-knitted blankets and throws" loading="lazy" decoding="async">
@@ -485,37 +478,38 @@ section[id]{scroll-margin-top:120px}
   <!-- GALLERY -->
   <section id="gallery">
     <div class="wrap">
-      <div class="gallery-head">
-        <h2>A look inside the workshop</h2>
+      <div class="section-head gallery-head">
+        <div class="eyebrow">02 / The real makes</div>
+        <h2>My Blanket Gallery</h2>
+        <p>Seventeen real hand-knitted pieces, photographed on their own. Select a photo to see the full stitch detail.</p>
       </div>
-      <p class="gallery-sub"><strong>My Blanket Gallery</strong><br>Each blanket is shown in its styled photo. Sizes and prices are being added blanket by blanket as each photo is labelled.</p>
       <div class="filter-bar sig-pink" role="group" aria-label="Filter gallery by colour">
-        <button class="filter-btn" data-filter="all" aria-pressed="true">All</button>
-        <button class="filter-btn" data-filter="pink" aria-pressed="false">Pink</button>
-        <button class="filter-btn" data-filter="blue" aria-pressed="false">Blue</button>
-        <button class="filter-btn" data-filter="yellow" aria-pressed="false">Yellow</button>
-        <button class="filter-btn" data-filter="red" aria-pressed="false">Red</button>
-        <button class="filter-btn" data-filter="neutral" aria-pressed="false">Neutral</button>
+        <button type="button" class="filter-btn" data-filter="all" aria-pressed="true">All</button>
+        <button type="button" class="filter-btn" data-filter="pink" aria-pressed="false">Pink</button>
+        <button type="button" class="filter-btn" data-filter="blue" aria-pressed="false">Blue</button>
+        <button type="button" class="filter-btn" data-filter="yellow" aria-pressed="false">Yellow</button>
+        <button type="button" class="filter-btn" data-filter="red" aria-pressed="false">Red</button>
+        <button type="button" class="filter-btn" data-filter="neutral" aria-pressed="false">Neutral</button>
       </div>
-      <p id="galleryCount">Showing 17 photos</p>
+      <div class="gallery-status"><p id="galleryCount" aria-live="polite">Showing 17 photos</p><span>Every photo is a real make</span></div>
       <div class="gallery-grid" id="galleryGrid">
-        <figure class="gallery-item reveal" data-tags="pink neutral"><img class="ph-img" src="images/sale-set-1/blanket-1.jpg" alt="Pink and grey marled bands — a soft, classic throw" loading="lazy" decoding="async" tabindex="0" role="button" aria-label="Open photo: Pink and grey marled bands throw"><figcaption>Pink and grey marled bands — a soft, classic throw.</figcaption></figure>
-        <figure class="gallery-item reveal" data-tags="blue"><img class="ph-img" src="images/sale-set-1/blanket-2.jpg" alt="Mottled blue and white chunky knit" loading="lazy" decoding="async" tabindex="0" role="button" aria-label="Open photo: Mottled blue and white chunky knit"><figcaption>Mottled blue and white chunky knit.</figcaption></figure>
-        <figure class="gallery-item reveal" data-tags="neutral"><img class="ph-img" src="images/sale-set-1/blanket-3.jpg" alt="Sage, lilac-grey and cream striped throw" loading="lazy" decoding="async" tabindex="0" role="button" aria-label="Open photo: Sage, lilac-grey and cream striped throw"><figcaption>Sage, lilac-grey and cream stripes.</figcaption></figure>
-        <figure class="gallery-item reveal" data-tags="neutral"><img class="ph-img" src="images/sale-set-1/blanket-4.jpg" alt="Sage, grey and cream knit with white end borders" loading="lazy" decoding="async" tabindex="0" role="button" aria-label="Open photo: Sage, grey and cream knit with white end borders"><figcaption>Sage, grey and cream with white end borders.</figcaption></figure>
-        <figure class="gallery-item reveal" data-tags="neutral"><img class="ph-img" src="images/sale-set-1/blanket-5.jpg" alt="Caramel knit with two white pinstripes and white ends" loading="lazy" decoding="async" tabindex="0" role="button" aria-label="Open photo: Caramel knit with two white pinstripes and white ends"><figcaption>Caramel knit with two white pinstripes and white ends.</figcaption></figure>
-        <figure class="gallery-item reveal" data-tags="blue"><img class="ph-img" src="images/sale-set-1/blanket-6.jpg" alt="Blue, white and taupe marled throw" loading="lazy" decoding="async" tabindex="0" role="button" aria-label="Open photo: Blue, white and taupe marled throw"><figcaption>Blue, white and taupe marled throw.</figcaption></figure>
-        <figure class="gallery-item reveal" data-tags="pink yellow"><img class="ph-img" src="images/sale-set-1/blanket-7-sale.jpg" alt="Two-tone pink chunky blanket with lemon pinstripes and a yellow end band" loading="lazy" decoding="async" tabindex="0" role="button" aria-label="Open photo: Two-tone pink chunky blanket with lemon pinstripes"><figcaption>Two-tone pink with lemon pinstripes and a yellow end band.</figcaption></figure>
-        <figure class="gallery-item reveal" data-tags="yellow"><img class="ph-img" src="images/sale-set-2/seventh-baby.jpg" alt="Baby blanket in yellow panels with a grey and white marl and a braided border" loading="lazy" decoding="async" tabindex="0" role="button" aria-label="Open photo: Yellow baby blanket with braided border"><figcaption>Baby blanket in yellow panels with a grey and white marl and a braided border.</figcaption></figure>
-        <figure class="gallery-item reveal" data-tags="blue"><img class="ph-img" src="images/sale-set-2/tenth-throw.jpg" alt="Throw in a blue and white Jamaican saltire pattern" loading="lazy" decoding="async" tabindex="0" role="button" aria-label="Open photo: Blue and white saltire throw"><figcaption>Throw in a blue and white Jamaican saltire pattern.</figcaption></figure>
-        <figure class="gallery-item reveal" data-tags="blue yellow"><img class="ph-img" src="images/sale-set-2/tenth-throw-yellow-border.jpg" alt="Blue and white saltire throw finished with a yellow border" loading="lazy" decoding="async" tabindex="0" role="button" aria-label="Open photo: Blue and white saltire throw with yellow border"><figcaption>Blue and white saltire throw finished with a yellow border.</figcaption></figure>
-        <figure class="gallery-item reveal" data-tags="neutral"><img class="ph-img" src="images/sale-set-2/ninth-belly-time.jpg" alt="Belly-time blanket in cream with lilac butterflies" loading="lazy" decoding="async" tabindex="0" role="button" aria-label="Open photo: Cream belly-time blanket with lilac butterflies"><figcaption>Belly-time blanket in cream with lilac butterflies.</figcaption></figure>
-        <figure class="gallery-item reveal" data-tags="red"><img class="ph-img" src="images/sale-set-2/eleventh-throw-no-border.jpg" alt="Red and cream striped throw with black edging" loading="lazy" decoding="async" tabindex="0" role="button" aria-label="Open photo: Red and cream striped throw with black edging"><figcaption>Red and cream striped throw with black edging.</figcaption></figure>
-        <figure class="gallery-item reveal" data-tags="red"><img class="ph-img" src="images/sale-set-2/eleventh-throw-white-border.jpg" alt="Red and cream striped throw with a white border" loading="lazy" decoding="async" tabindex="0" role="button" aria-label="Open photo: Red and cream striped throw with white border"><figcaption>Red and cream striped throw with a white border.</figcaption></figure>
-        <figure class="gallery-item reveal" data-tags="red"><img class="ph-img" src="images/sale-set-2/eleventh-throw-ribboned.jpg" alt="Ribboned, folded red and cream striped throw" loading="lazy" decoding="async" tabindex="0" role="button" aria-label="Open photo: Ribboned folded red and cream striped throw"><figcaption>Ribboned, folded red and cream striped throw.</figcaption></figure>
-        <figure class="gallery-item reveal" data-tags="yellow neutral"><img class="ph-img" src="images/sale-set-2/crosshatch-practice.jpg" alt="Crosshatch practice blanket in yellow, sage and white" loading="lazy" decoding="async" tabindex="0" role="button" aria-label="Open photo: Yellow, sage and white crosshatch practice"><figcaption>Crosshatch practice in yellow, sage and white.</figcaption></figure>
-        <figure class="gallery-item reveal" data-tags="blue"><img class="ph-img" src="images/sale-set-2/creeper-blanket.jpg" alt="Minecraft Creeper blanket in pale blue and white marl" loading="lazy" decoding="async" tabindex="0" role="button" aria-label="Open photo: Minecraft Creeper blanket in pale blue and white marl"><figcaption>Minecraft Creeper blanket in pale blue and white marl.</figcaption></figure>
-        <figure class="gallery-item reveal" data-tags="blue"><img class="ph-img" src="images/sale-set-2/creeper-blanket-blue-border.jpg" alt="Minecraft Creeper blanket with a blue border" loading="lazy" decoding="async" tabindex="0" role="button" aria-label="Open photo: Minecraft Creeper blanket with blue border"><figcaption>Minecraft Creeper blanket with a blue border.</figcaption></figure>
+        <figure class="gallery-item" data-tags="pink neutral"><img class="ph-img" src="images/sale-set-1/blanket-1.jpg" alt="Pink and grey marled bands — a soft, classic throw" loading="lazy" decoding="async" tabindex="0" role="button" aria-label="Open photo: Pink and grey marled bands throw"><figcaption>Pink and grey marled bands — a soft, classic throw.<span class="photo-action">View full photo ↗</span></figcaption></figure>
+        <figure class="gallery-item" data-tags="blue"><img class="ph-img" src="images/sale-set-1/blanket-2.jpg" alt="Mottled blue and white chunky knit" loading="lazy" decoding="async" tabindex="0" role="button" aria-label="Open photo: Mottled blue and white chunky knit"><figcaption>Mottled blue and white chunky knit.<span class="photo-action">View full photo ↗</span></figcaption></figure>
+        <figure class="gallery-item" data-tags="neutral"><img class="ph-img" src="images/sale-set-1/blanket-3.jpg" alt="Sage, lilac-grey and cream striped throw" loading="lazy" decoding="async" tabindex="0" role="button" aria-label="Open photo: Sage, lilac-grey and cream striped throw"><figcaption>Sage, lilac-grey and cream stripes.<span class="photo-action">View full photo ↗</span></figcaption></figure>
+        <figure class="gallery-item" data-tags="neutral"><img class="ph-img" src="images/sale-set-1/blanket-4.jpg" alt="Sage, grey and cream knit with white end borders" loading="lazy" decoding="async" tabindex="0" role="button" aria-label="Open photo: Sage, grey and cream knit with white end borders"><figcaption>Sage, grey and cream with white end borders.<span class="photo-action">View full photo ↗</span></figcaption></figure>
+        <figure class="gallery-item" data-tags="neutral"><img class="ph-img" src="images/sale-set-1/blanket-5.jpg" alt="Caramel knit with two white pinstripes and white ends" loading="lazy" decoding="async" tabindex="0" role="button" aria-label="Open photo: Caramel knit with two white pinstripes and white ends"><figcaption>Caramel knit with two white pinstripes and white ends.<span class="photo-action">View full photo ↗</span></figcaption></figure>
+        <figure class="gallery-item" data-tags="blue"><img class="ph-img" src="images/sale-set-1/blanket-6.jpg" alt="Blue, white and taupe marled throw" loading="lazy" decoding="async" tabindex="0" role="button" aria-label="Open photo: Blue, white and taupe marled throw"><figcaption>Blue, white and taupe marled throw.<span class="photo-action">View full photo ↗</span></figcaption></figure>
+        <figure class="gallery-item" data-tags="pink yellow"><img class="ph-img" src="images/sale-set-1/blanket-7-sale.jpg" alt="Two-tone pink chunky blanket with lemon pinstripes and a yellow end band" loading="lazy" decoding="async" tabindex="0" role="button" aria-label="Open photo: Two-tone pink chunky blanket with lemon pinstripes"><figcaption>Two-tone pink with lemon pinstripes and a yellow end band.<span class="photo-action">View full photo ↗</span></figcaption></figure>
+        <figure class="gallery-item" data-tags="yellow"><img class="ph-img" src="images/sale-set-2/seventh-baby.jpg" alt="Baby blanket in yellow panels with a grey and white marl and a braided border" loading="lazy" decoding="async" tabindex="0" role="button" aria-label="Open photo: Yellow baby blanket with braided border"><figcaption>Baby blanket in yellow panels with a grey and white marl and a braided border.<span class="photo-action">View full photo ↗</span></figcaption></figure>
+        <figure class="gallery-item" data-tags="blue"><img class="ph-img" src="images/sale-set-2/tenth-throw.jpg" alt="Throw in a blue and white Jamaican saltire pattern" loading="lazy" decoding="async" tabindex="0" role="button" aria-label="Open photo: Blue and white saltire throw"><figcaption>Throw in a blue and white Jamaican saltire pattern.<span class="photo-action">View full photo ↗</span></figcaption></figure>
+        <figure class="gallery-item" data-tags="blue yellow"><img class="ph-img" src="images/sale-set-2/tenth-throw-yellow-border.jpg" alt="Blue and white saltire throw finished with a yellow border" loading="lazy" decoding="async" tabindex="0" role="button" aria-label="Open photo: Blue and white saltire throw with yellow border"><figcaption>Blue and white saltire throw finished with a yellow border.<span class="photo-action">View full photo ↗</span></figcaption></figure>
+        <figure class="gallery-item" data-tags="neutral"><img class="ph-img" src="images/sale-set-2/ninth-belly-time.jpg" alt="Belly-time blanket in cream with lilac butterflies" loading="lazy" decoding="async" tabindex="0" role="button" aria-label="Open photo: Cream belly-time blanket with lilac butterflies"><figcaption>Belly-time blanket in cream with lilac butterflies.<span class="photo-action">View full photo ↗</span></figcaption></figure>
+        <figure class="gallery-item" data-tags="red"><img class="ph-img" src="images/sale-set-2/eleventh-throw-no-border.jpg" alt="Red and cream striped throw with black edging" loading="lazy" decoding="async" tabindex="0" role="button" aria-label="Open photo: Red and cream striped throw with black edging"><figcaption>Red and cream striped throw with black edging.<span class="photo-action">View full photo ↗</span></figcaption></figure>
+        <figure class="gallery-item" data-tags="red"><img class="ph-img" src="images/sale-set-2/eleventh-throw-white-border.jpg" alt="Red and cream striped throw with a white border" loading="lazy" decoding="async" tabindex="0" role="button" aria-label="Open photo: Red and cream striped throw with white border"><figcaption>Red and cream striped throw with a white border.<span class="photo-action">View full photo ↗</span></figcaption></figure>
+        <figure class="gallery-item" data-tags="red"><img class="ph-img" src="images/sale-set-2/eleventh-throw-ribboned.jpg" alt="Ribboned, folded red and cream striped throw" loading="lazy" decoding="async" tabindex="0" role="button" aria-label="Open photo: Ribboned folded red and cream striped throw"><figcaption>Ribboned, folded red and cream striped throw.<span class="photo-action">View full photo ↗</span></figcaption></figure>
+        <figure class="gallery-item" data-tags="yellow neutral"><img class="ph-img" src="images/sale-set-2/crosshatch-practice.jpg" alt="Crosshatch practice blanket in yellow, sage and white" loading="lazy" decoding="async" tabindex="0" role="button" aria-label="Open photo: Yellow, sage and white crosshatch practice"><figcaption>Crosshatch practice in yellow, sage and white.<span class="photo-action">View full photo ↗</span></figcaption></figure>
+        <figure class="gallery-item" data-tags="blue"><img class="ph-img" src="images/sale-set-2/creeper-blanket.jpg" alt="Minecraft Creeper blanket in pale blue and white marl" loading="lazy" decoding="async" tabindex="0" role="button" aria-label="Open photo: Minecraft Creeper blanket in pale blue and white marl"><figcaption>Minecraft Creeper blanket in pale blue and white marl.<span class="photo-action">View full photo ↗</span></figcaption></figure>
+        <figure class="gallery-item" data-tags="blue"><img class="ph-img" src="images/sale-set-2/creeper-blanket-blue-border.jpg" alt="Minecraft Creeper blanket with a blue border" loading="lazy" decoding="async" tabindex="0" role="button" aria-label="Open photo: Minecraft Creeper blanket with blue border"><figcaption>Minecraft Creeper blanket with a blue border.<span class="photo-action">View full photo ↗</span></figcaption></figure>
       </div>
     </div>
   </section>
@@ -524,21 +518,22 @@ section[id]{scroll-margin-top:120px}
   <section id="range">
     <div class="wrap">
       <div class="section-head">
+        <div class="eyebrow">03 / Sizes &amp; starting prices</div>
         <h2>🧵 The Range</h2>
         <p>Starting prices for each make. Every one is hand-knitted to order in your chosen colours.</p>
       </div>
       <div class="range-grid">
-        <figure class="range-item tilt reveal"><div class="ph" style="background-image:url('images/sale-set-2/seventh-baby.jpg')"></div><figcaption><h3>Baby &amp; Pram</h3><p class="range-price">£115–£135</p></figcaption></figure>
-        <figure class="range-item tilt reveal"><div class="ph" style="background-image:url('images/sale-set-2/ninth-belly-time.jpg')"></div><figcaption><h3>Moses</h3><p class="range-price">£105–£125</p></figcaption></figure>
-        <figure class="range-item tilt reveal"><div class="ph" style="background-image:url('images/sale-set-1/blanket-3.jpg')"></div><figcaption><h3>Cot &amp; Belly-Time</h3><p class="range-price">£160–£185</p></figcaption></figure>
-        <figure class="range-item tilt reveal"><div class="ph" style="background-image:url('images/sale-set-1/blanket-1.jpg')"></div><figcaption><h3>Prince &amp; Princess</h3><p class="range-price">£175–£200</p></figcaption></figure>
-        <figure class="range-item tilt reveal"><div class="ph" style="background-image:url('images/sale-set-1/blanket-7-sale.jpg')"></div><figcaption><h3>Standard</h3><p class="range-price">£210–£240</p></figcaption></figure>
-        <figure class="range-item tilt reveal"><div class="ph" style="background-image:url('images/sale-set-1/blanket-5.jpg')"></div><figcaption><h3>Queen</h3><p class="range-price">£240–£270</p></figcaption></figure>
-        <figure class="range-item tilt reveal"><div class="ph" style="background-image:url('images/sale-set-1/blanket-6.jpg')"></div><figcaption><h3>King</h3><p class="range-price">£300–£340</p></figcaption></figure>
-        <figure class="range-item tilt reveal"><div class="ph" style="background-image:url('images/sale-set-1/blanket-4.jpg')"></div><figcaption><h3>Christening</h3><p class="range-price">£175–£200</p></figcaption></figure>
-        <figure class="range-item tilt reveal"><div class="ph" style="background-image:url('images/sale-set-1/blanket-2.jpg')"></div><figcaption><h3>Baby Shower</h3><p class="range-price">£175–£200</p></figcaption></figure>
-        <figure class="range-item tilt reveal"><div class="ph" style="background-image:url('images/sale-set-2/eleventh-throw-white-border.jpg')"></div><figcaption><h3>His &amp; Hers Duo</h3><p class="range-price">From £230</p></figcaption></figure>
-        <figure class="range-item tilt reveal"><div class="ph" style="background-image:url('images/sale-set-2/creeper-blanket.jpg')"></div><figcaption><h3>Custom Order</h3><p class="range-price">Quoted by email</p></figcaption></figure>
+        <figure class="range-item"><img class="range-img" src="images/sale-set-2/seventh-baby.jpg" alt="Baby &amp; Pram — a real hand-knitted make" loading="lazy" decoding="async"><figcaption><h3>Baby &amp; Pram</h3><p class="range-price">£115–£135</p></figcaption></figure>
+        <figure class="range-item"><img class="range-img" src="images/sale-set-2/ninth-belly-time.jpg" alt="Moses — a real hand-knitted make" loading="lazy" decoding="async"><figcaption><h3>Moses</h3><p class="range-price">£105–£125</p></figcaption></figure>
+        <figure class="range-item"><img class="range-img" src="images/sale-set-1/blanket-3.jpg" alt="Cot &amp; Belly-Time — a real hand-knitted make" loading="lazy" decoding="async"><figcaption><h3>Cot &amp; Belly-Time</h3><p class="range-price">£160–£185</p></figcaption></figure>
+        <figure class="range-item"><img class="range-img" src="images/sale-set-1/blanket-1.jpg" alt="Prince &amp; Princess — a real hand-knitted make" loading="lazy" decoding="async"><figcaption><h3>Prince &amp; Princess</h3><p class="range-price">£175–£200</p></figcaption></figure>
+        <figure class="range-item"><img class="range-img" src="images/sale-set-1/blanket-7-sale.jpg" alt="Standard — a real hand-knitted make" loading="lazy" decoding="async"><figcaption><h3>Standard</h3><p class="range-price">£210–£240</p></figcaption></figure>
+        <figure class="range-item"><img class="range-img" src="images/sale-set-1/blanket-5.jpg" alt="Queen — a real hand-knitted make" loading="lazy" decoding="async"><figcaption><h3>Queen</h3><p class="range-price">£240–£270</p></figcaption></figure>
+        <figure class="range-item"><img class="range-img" src="images/sale-set-1/blanket-6.jpg" alt="King — a real hand-knitted make" loading="lazy" decoding="async"><figcaption><h3>King</h3><p class="range-price">£300–£340</p></figcaption></figure>
+        <figure class="range-item"><img class="range-img" src="images/sale-set-1/blanket-4.jpg" alt="Christening — a real hand-knitted make" loading="lazy" decoding="async"><figcaption><h3>Christening</h3><p class="range-price">£175–£200</p></figcaption></figure>
+        <figure class="range-item"><img class="range-img" src="images/sale-set-1/blanket-2.jpg" alt="Baby Shower — a real hand-knitted make" loading="lazy" decoding="async"><figcaption><h3>Baby Shower</h3><p class="range-price">£175–£200</p></figcaption></figure>
+        <figure class="range-item"><img class="range-img" src="images/sale-set-2/eleventh-throw-white-border.jpg" alt="His &amp; Hers Duo — a real hand-knitted make" loading="lazy" decoding="async"><figcaption><h3>His &amp; Hers Duo</h3><p class="range-price">From £230</p></figcaption></figure>
+        <figure class="range-item"><img class="range-img" src="images/sale-set-2/creeper-blanket.jpg" alt="Custom Order — a real hand-knitted make" loading="lazy" decoding="async"><figcaption><h3>Custom Order</h3><p class="range-price">Quoted by email</p></figcaption></figure>
       </div>
     </div>
   </section>
@@ -546,11 +541,11 @@ section[id]{scroll-margin-top:120px}
   <!-- PRICING -->
   <section id="pricing">
     <div class="wrap">
-      <div class="section-head">
+      <div class="section-head"><div class="eyebrow">04 / Sizing &amp; pricing</div>
         <h2>📏 Sizing &amp; Pricing</h2>
         <p>Standard sizes and suggested prices. Custom dimensions are quoted by email.</p>
       </div>
-      <div class="table-wrap reveal">
+      <div class="table-wrap">
         <table>
           <thead><tr><th>Size</th><th>Approx. dimensions</th><th>Price</th><th>50% deposit</th></tr></thead>
           <tbody>
@@ -571,27 +566,35 @@ section[id]{scroll-margin-top:120px}
   <!-- PROCESS -->
   <section id="process">
     <div class="wrap">
-      <div class="section-head">
+      <div class="section-head"><div class="eyebrow">05 / From hello to doorstep</div>
         <h2>🪡 How It Works</h2>
         <p>From hello to your doorstep — a calm, handmade process.</p>
       </div>
       <div class="steps">
-        <div class="step reveal"><div class="num">1</div><h3>💬 Say hello</h3><p>Tell me the size, colours and who it's for. No pressure at all.</p></div>
-        <div class="step reveal"><div class="num">2</div><h3>📝 Get a quote</h3><p>I work out the wool, the price and a timescale, then send it over.</p></div>
-        <div class="step reveal"><div class="num">3</div><h3>🧶 Hand-knit</h3><p>I knit it by bare hands — no needles, no machines — over 2–4 weeks.</p></div>
-        <div class="step reveal"><div class="num">4</div><h3>📦 Receive it</h3><p>You sign off from a photo, pay the balance, and it's posted tracked.</p></div>
+        <div class="step"><div class="num">1</div><h3>💬 Say hello</h3><p>Tell me the size, colours and who it's for. No pressure at all.</p></div>
+        <div class="step"><div class="num">2</div><h3>📝 Get a quote</h3><p>I work out the wool, the price and a timescale, then send it over.</p></div>
+        <div class="step"><div class="num">3</div><h3>🧶 Hand-knit</h3><p>I knit it by bare hands — no needles, no machines — over 2–4 weeks.</p></div>
+        <div class="step"><div class="num">4</div><h3>📦 Receive it</h3><p>You sign off from a photo, pay the balance, and it's posted tracked.</p></div>
       </div>
     </div>
   </section>
 
   <!-- PRESENTATION -->
   <section id="presentation">
-    <div class="wrap">
-      <div class="section-head">
-        <h2>🎀 Presentation</h2>
-        <p>Every order is finished with care, ready to gift or to keep.</p>
+    <div class="wrap presentation-grid">
+      <div class="presentation-copy">
+        <div class="eyebrow">06 / The finishing touch</div>
+        <div class="section-head">
+          <h2>🎀 Presentation</h2>
+          <p>Every order is finished with care, ready to gift or to keep.</p>
+        </div>
+        <ul class="presentation-list">
+          <li>Folded and ribboned with care</li>
+          <li>Gift-ready packaging</li>
+          <li>Posted tracked to your door</li>
+        </ul>
       </div>
-      <figure class="feature-figure tilt reveal">
+      <figure class="feature-figure">
         <img class="feature-img" src="images/packaging-still.jpg" alt="A folded, ribboned chunky blanket beside a blush gift box" loading="lazy" decoding="async">
         <figcaption><span class="feature-chip">Folded, ribboned &amp; gift-boxed 🎀</span></figcaption>
       </figure>
@@ -601,8 +604,9 @@ section[id]{scroll-margin-top:120px}
   <!-- ABOUT -->
   <section id="about">
     <div class="wrap">
-      <div class="about-card sig-pink reveal">
-        <div>
+      <div class="about-card sig-pink">
+        <div class="about-copy">
+          <div class="eyebrow">09 / The maker</div>
           <h2>💜 About Marcy-Lou</h2>
           <p>Marcy-Lou's Blankets is a UK home-based, one-woman maker. Each blanket is hand-knitted by hand, with bare hands and no needles or machines — just patient, happy knitting.</p>
           <p>Custom orders are always welcome. Tell me your room, your occasion or your favourite colours and I'll knit something that fits.</p>
@@ -615,7 +619,7 @@ section[id]{scroll-margin-top:120px}
   <!-- FAQ -->
   <section id="faq">
     <div class="wrap">
-      <div class="section-head">
+      <div class="section-head"><div class="eyebrow">08 / Questions</div>
         <h2>❓ Questions</h2>
         <p>The things people ask most often.</p>
       </div>
@@ -635,27 +639,27 @@ section[id]{scroll-margin-top:120px}
   <!-- DELIVERY -->
   <section id="delivery">
     <div class="wrap">
-      <div class="section-head">
+      <div class="section-head"><div class="eyebrow">07 / Delivery &amp; care</div>
         <h2>🚚 Good to know, in plain English</h2>
         <p>Delivery, care and the little details — no jargon.</p>
       </div>
       <div class="delivery-cards">
-        <div class="dcard reveal"><h3>📦 Delivery</h3><p>Posted by Royal Mail tracked 24/48 across the UK. You'll get a tracking number by email.</p></div>
-        <div class="dcard reveal"><h3>↩️ Returns</h3><p>Because each blanket is made to order, returns are reviewed case by case — just email me.</p></div>
-        <div class="dcard reveal"><h3>🧼 Care</h3><p>Hand-wash cool or gentle wool cycle, lay flat to dry. Keep away from direct heat.</p></div>
-        <div class="dcard reveal"><h3>👶 Baby safety</h3><p>For supervised use and decor. Keep loose blankets away from sleeping babies.</p></div>
-        <div class="dcard reveal"><h3>💷 Deposit &amp; timing</h3><p>50% deposit to start; balance on photo sign-off. Most makes take 2–4 weeks.</p></div>
-        <div class="dcard reveal"><h3>📜 Policies</h3><p>Full terms, delivery and care in one place — <a href="policies.html">read the policies</a>.</p></div>
+        <div class="dcard"><h3>📦 Delivery</h3><p>Posted by Royal Mail tracked 24/48 across the UK. You'll get a tracking number by email.</p></div>
+        <div class="dcard"><h3>↩️ Returns</h3><p>Because each blanket is made to order, returns are reviewed case by case — just email me.</p></div>
+        <div class="dcard"><h3>🧼 Care</h3><p>Hand-wash cool or gentle wool cycle, lay flat to dry. Keep away from direct heat.</p></div>
+        <div class="dcard"><h3>👶 Baby safety</h3><p>For supervised use and decor. Keep loose blankets away from sleeping babies.</p></div>
+        <div class="dcard"><h3>💷 Deposit &amp; timing</h3><p>50% deposit to start; balance on photo sign-off. Most makes take 2–4 weeks.</p></div>
+        <div class="dcard"><h3>📜 Policies</h3><p>Full terms, delivery and care in one place — <a href="policies.html">read the policies</a>.</p></div>
       </div>
 
       <div class="section-head" style="margin-top:20px">
         <h2>The journey, step by step</h2>
       </div>
       <div class="journey">
-        <div class="jstep reveal"><div class="jnum">1</div><h3>Consultation &amp; Wool Sourcing</h3><p>We pick your colours and I source the softest wool for the job.</p></div>
-        <div class="jstep reveal"><div class="jnum">2</div><h3>100% Hand-Knitted</h3><p>Bare hands only, no needles — knitted slowly and properly.</p></div>
-        <div class="jstep reveal"><div class="jnum">3</div><h3>Gift Presentation &amp; Ribboning</h3><p>Folded, ribboned and boxed, ready to give or to keep.</p></div>
-        <div class="jstep reveal"><div class="jnum">4</div><h3>Royal Mail Tracked 24/48</h3><p>Dispatched tracked straight to your door.</p></div>
+        <div class="jstep"><div class="jnum">1</div><h3>Consultation &amp; Wool Sourcing</h3><p>We pick your colours and I source the softest wool for the job.</p></div>
+        <div class="jstep"><div class="jnum">2</div><h3>100% Hand-Knitted</h3><p>Bare hands only, no needles — knitted slowly and properly.</p></div>
+        <div class="jstep"><div class="jnum">3</div><h3>Gift Presentation &amp; Ribboning</h3><p>Folded, ribboned and boxed, ready to give or to keep.</p></div>
+        <div class="jstep"><div class="jnum">4</div><h3>Royal Mail Tracked 24/48</h3><p>Dispatched tracked straight to your door.</p></div>
       </div>
     </div>
   </section>
@@ -663,7 +667,8 @@ section[id]{scroll-margin-top:120px}
   <!-- ORDER -->
   <section id="order">
     <div class="wrap">
-      <div class="order-card sig-pink reveal">
+      <div class="order-card sig-pink">
+        <div class="eyebrow order-eyebrow">10 / Commission</div>
         <h2>💗 Commission a blanket</h2>
         <p class="order-intro">Use the studio below for a live estimate, then send it over. Or just say hello and we'll figure it out together.</p>
 
@@ -913,59 +918,6 @@ section[id]{scroll-margin-top:120px}
     }, {rootMargin:'-45% 0px -45% 0px', threshold:0});
     sections.forEach(function(s){ io.observe(s); });
   }
-})();
-
-/* ===== 4. Scroll reveals ===== */
-(function(){
-  var els = Array.prototype.slice.call(document.querySelectorAll('.reveal'));
-  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if(reduce || !('IntersectionObserver' in window)){
-    els.forEach(function(el){ el.classList.add('in'); });
-    return;
-  }
-  var io = new IntersectionObserver(function(entries){
-    entries.forEach(function(en){
-      if(en.isIntersecting){
-        en.target.classList.add('in');
-        en.target.style.transitionDelay = '';
-        io.unobserve(en.target);
-      }
-    });
-  }, {threshold:0.12});
-  els.forEach(function(el,i){ el.style.transitionDelay = (i % 6) * 60 + 'ms'; io.observe(el); });
-})();
-
-/* ===== 5. Tilt (hero inset / feature / range / collection only) ===== */
-(function(){
-  var fine = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
-  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if(!fine || reduce) return;
-  var els = Array.prototype.slice.call(document.querySelectorAll('.tilt'));
-  els.forEach(function(el){
-    el.style.transformStyle = 'preserve-3d';
-    el.style.willChange = 'transform';
-    el.addEventListener('pointermove', function(e){
-      var r = el.getBoundingClientRect();
-      var px = (e.clientX - r.left) / r.width - 0.5;
-      var py = (e.clientY - r.top) / r.height - 0.5;
-      el.style.transform = 'perspective(800px) rotateY(' + (px*6) + 'deg) rotateX(' + (-py*6) + 'deg)';
-    });
-    el.addEventListener('pointerleave', function(){ el.style.transform = ''; });
-  });
-})();
-
-/* ===== 6. Cursor glow ===== */
-(function(){
-  var glow = document.getElementById('cursorGlow');
-  var fine = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
-  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if(!fine || reduce) return;
-  window.addEventListener('pointermove', function(e){
-    glow.style.left = e.clientX + 'px';
-    glow.style.top = e.clientY + 'px';
-    glow.style.opacity = '1';
-  });
-  window.addEventListener('pointerleave', function(){ glow.style.opacity = '0'; });
 })();
 
 /* ===== 7. Custom Blanket Studio ===== */

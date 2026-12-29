@@ -22,7 +22,7 @@ It must also work to the **bare minimum**: do only the named change. No scope cr
 - **The word "bespoke" is banned.** Say *"Custom orders"*.
 - **Exact signature pink** must appear identically on header = filter bar = about = footer. Copy the layered gradient from `DESIGN-TOKENS.md` word-for-word. Near-miss pinks are rejected.
 - **Zero `blur(` anywhere** on Design 2. No frosted/translucent blur. Use solid high-density label backgrounds so text stays crisp.
-- **Gallery stays still on hover** — no tilt/zoom/lift on gallery items (it read as "blur" to the owner). Tilt applies **only** to hero inset, feature figure, range items and collection cards.
+- **Every picture is static on hover** — no zoom, tilt, lift, brightness, border or shadow changes on any image, including hero, gallery, range, contact sheets, About and the lightbox. Do not restore pointer-follow tilt, scroll reveals or cursor glow.
 - **Small named changes only.** "Maybe change X" is *not* approval. A design she loves is frozen until she explicitly says "change it to X".
 - **Present the rendered file** — the exact one you edited, not code and not a look-alike.
 - **Verify before claiming done** using the Section 9 checklist in the guide: `blur(` count = 0, gallery count correct, range count correct, JSON-LD parses, all JS passes `node --check`, page serves `200`.
@@ -31,15 +31,15 @@ It must also work to the **bare minimum**: do only the named change. No scope cr
 ## Current state (as of the latest commit)
 - Gallery shows **17 real sales photos** (full Set 1 ×7 + Set 2 ×10). Use the actual repo paths: most Set 1/Set 2 files use base names; `blanket-7-sale.jpg` is the exception. Never fabricate; if a product photo is ever missing, leave the slot empty or mark "photo coming soon".
 - About uses `images/packaging-still.jpg` (a real photo). Every other image is a real photo the owner provided.
-- **Saved versions** live in `saved-versions/`: `00` pre-standardisation, `01` frozen-loved, `02` standardised, **`03` = canonical liked Design 2 reference (verified `.page-photo-bg` fingerprint `bad77e508bfd2e3a`)**, `04` Design 1/A, `05` = pre-merge restore point. The live working file is `option-b.html`; the current Dark Luxe merge is pending owner approval.
+- **Saved versions** live in `saved-versions/`: `00` pre-standardisation, `01` frozen-loved, `02` standardised, `03` canonical liked Design 2 reference, `04` Design 1/A, `05` pre-merge restore point, **`06` = pre-editorial-reset restore point**. The live working file is `option-b.html`; the CSS-only editorial reset is pending owner review. The old photographic `.page-photo-bg` backdrop is intentionally removed.
 - Branch you are on: **`arena/98786e44-blankets`**. Push only to this branch.
 
 ## Workflow
 1. Read the docs above.
 2. Snapshot: `cp option-b.html saved-versions/NN-<description>.html`, then update `CHECKSUMS.txt` with `sha256sum option-b.html`.
-3. Make the **one named change**. Append CSS override blocks rather than rewriting history; always verify the *last* winning rule.
+3. Make the **one named change**. Prefer a clean, coherent stylesheet over stacking override layers; always verify the *last* winning rule and check that no old picture-hover or photographic-backdrop rule survives.
 4. Verify with the Section 9 checklist. Serve locally: `python3 -m http.server 8080`, then `curl -s -o /dev/null -w '%{http_code}' http://localhost:8080/option-b.html` → should be `200`.
-5. Present the rendered `option-b.html`.
+5. Present the rendered `option-b.html` and a working preview link.
 6. Commit to this branch and push: `git push origin arena/98786e44-blankets`. Open a PR to `main` **only** when the owner asks.
 
 ## Facts that never change without the owner saying so
