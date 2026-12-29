@@ -57,7 +57,7 @@ Hover uses the reversed pastel gradient, a restrained 2px lift and a soft moving
 - On precise pointers, gallery/range/hero/Presentation/About images may scale to `scale(1.035)`. Open text steps may lift `3px`; there is no heavy card lift or shadow.
 - `.photo-frame::after` and `.hero-inset::after` provide a diagonal white/pink moving shine on hover with lower-opacity highlights: white `.42` and pink `.22`. Buttons have their own soft shine sweep. Motion must be subtle, classy and reduced-motion safe.
 - The hero showcase uses `.hero-placeholder`: a light `rgba(255,244,248,.68)` slot with centred muted **“Photo coming soon”** text, no shine sweep, and responsive heights of 570px / 500px / 520px / 430px. The Standard Range card uses `.range-placeholder`: a light `rgba(255,244,248,.68)` 4:3 slot with the same honest missing-photo treatment. Neither is a fabricated product image.
-- The lightbox photograph may remain still for inspection; its controls use the same pastel palette.
+- The lightbox photograph may remain still for inspection; its controls use the same pastel palette. Each Gallery photo has a visible “Expand photo” link and a direct-image fallback.
 
 ## 5. Real-photo background and derived knit texture
 - The main page and loading screen use the **supplied styled sofa photograph** at `images/sale-set-1/blanket-7-sale.jpg`, SHA-256 `163b35372eb300e026353461be4cfd88df4b3db6e43b96beffa9fb454ac8aeae`. This is the top-right Blanket 7 image in the first full-range contact sheet, not the older bed photograph.

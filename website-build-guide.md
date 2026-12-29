@@ -4,7 +4,7 @@
 
 **Current owner brief — 2026-12-29:** a light, pastel-pink, Apple-esque shopping experience with elegant open listings, shared toolbars, subtle entrance/hover motion, moving shine, and a clearly present real blanket-7 photograph/texture in the background. This brief supersedes the earlier dark purple framing, heavy card treatment and static-picture rules. The previous files are preserved as restore points, not as instructions to restore those retired styles.
 
-**Saved-version lineage:** `saved-versions/` contains `00`–`11` and `CHECKSUMS.txt`. Version `03` is the canonical earlier liked layout and Custom Blanket Studio reference. Versions `07`–`11` are pre-refinement restore points, not approved liked versions; version `08` also includes the original blanket-7 binary for a complete asset restore, version `09` preserves the pre-pink-texture HTML and texture, version `10` preserves the page before the pink-and-lemon listing removal, and version `11` preserves the page before the hero showcase removal. The live files are the current pastel refinement pending owner review.
+**Saved-version lineage:** `saved-versions/` contains `00`–`12` and `CHECKSUMS.txt`. Version `03` is the canonical earlier liked layout and Custom Blanket Studio reference. Versions `07`–`12` are pre-refinement restore points, not approved liked versions; version `08` also includes the original blanket-7 binary for a complete asset restore, version `09` preserves the pre-pink-texture HTML and texture, version `10` preserves the page before the pink-and-lemon listing removal, and version `11` preserves the page before the hero showcase removal; version `12` preserves the page before visible Gallery Expand controls and direct-image fallback links were added. The live files are the current pastel refinement pending owner review.
 
 ---
 
@@ -103,13 +103,14 @@ The authoritative literal values are in [`DESIGN-TOKENS.md`](DESIGN-TOKENS.md). 
 - Blanket 7 must **not** appear in the hero showcase, Gallery or Range. Its supplied `images/sale-set-1/blanket-7-sale.jpg` remains only for the existing background/metadata uses. The hero showcase and Standard Range card use **“Photo coming soon”** instead of that image.
 - Filter bar: six filters — All / Pink / Blue / Yellow / Red / Neutral — bold black words, transparent buttons, pink underline on hover/active, no number badges. It uses the same `.toolbar` component as the header.
 - Uniform gallery image display: `width:100%; height:auto; aspect-ratio:4/3; object-fit:cover`. Full uncropped photography opens in the lightbox.
-- Captions are short, accurate and sit directly below the open image frame. “View full photo” is a text affordance, not another boxed card. Hover may zoom the contained image and sweep the shine; caption words stay unchanged.
+- Captions are short, accurate and sit directly below the open image frame. “Expand photo” is a visible text link with a direct-image fallback, not another boxed card. Hover may zoom the contained image and sweep the shine; caption words stay unchanged.
 - Filter JS toggles `aria-pressed`, filters by `data-tags`, and updates `#galleryCount` (“Showing N photos”).
 - Photos use `loading="lazy" decoding="async"`; logo images are eager with explicit dimensions. The hero placeholder contains no product image.
 
 ### 5.2 Lightbox
 
 - Click/tap or Enter/Space on a gallery photo (they have `tabindex=0`, `role=button` and descriptive `aria-label`).
+- Each Gallery caption has a visible “Expand photo” link; it opens the lightbox when JavaScript runs and otherwise opens the full image directly.
 - Large responsive contain viewer, up to 1100px wide and 72vh high, preserving the full photograph. Light ivory background and pastel controls.
 - Close with ×, backdrop click or Escape; previous/next buttons and ArrowLeft/ArrowRight; counter “Photo X of 16” for the full Gallery; caption and **“Enquire about this blanket”**.
 - Focus returns to the opening photo; body scroll locks while open; `role="dialog" aria-modal="true"`.
@@ -177,7 +178,7 @@ Local preview: `python3 -m http.server 8080 --directory /home/user/blankets --bi
 [ ] All inline scripts pass node --check; JSON-LD parses; visible FAQ count = 8.
 [ ] No duplicate IDs; all referenced local images exist and both pages/images serve 200.
 [ ] Studio markup, prices and JavaScript behaviour are preserved.
-[ ] SHA-256 recorded; saved-version checksums 00–11 pass.
+[ ] SHA-256 recorded; saved-version checksums 00–12 pass.
 [ ] Present the exact rendered file just edited and wait for owner approval before
     saving a new liked version.
 ```
@@ -203,7 +204,7 @@ Local preview: `python3 -m http.server 8080 --directory /home/user/blankets --bi
 ## 12. Handover — how another AI/designer should start
 
 1. Read this guide, `bug-report-self.md`, `DESIGN-TOKENS.md` and `DESIGN-ETHICS.md`.
-2. Open `option-b.html` (Design 2), `index.html` (loading interstitial), `policies.html` and `saved-versions/` (00–11). Work on Design 2 and its loading screen unless the owner says otherwise.
+2. Open `option-b.html` (Design 2), `index.html` (loading interstitial), `policies.html` and `saved-versions/` (00–12). Work on Design 2 and its loading screen unless the owner says otherwise.
 3. Snapshot before editing, make the current named brief, verify with Section 9, present the exact rendered result and a working preview link. Wait for her judgement before saving a liked version.
 4. Keep the theme coherent: pastel pink/ivory, open listings, shared toolbars, real styled photography and derived texture, subtle moving shine, Georgia words, zero blur, preserved Studio and real content.
 
