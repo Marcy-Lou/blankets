@@ -4,7 +4,7 @@
 
 **Current owner brief — 2026-12-29:** a light, pastel-pink, Apple-esque shopping experience with elegant open listings, shared toolbars, subtle entrance/hover motion, moving shine, and a clearly present real blanket-7 photograph/texture in the background. This brief supersedes the earlier dark purple framing, heavy card treatment and static-picture rules. The previous files are preserved as restore points, not as instructions to restore those retired styles.
 
-**Saved-version lineage:** `saved-versions/` contains `00`–`09` and `CHECKSUMS.txt`. Version `03` is the canonical earlier liked layout and Custom Blanket Studio reference. Versions `07`–`09` are pre-refinement restore points, not approved liked versions; version `08` also includes the original blanket-7 binary for a complete asset restore, and version `09` preserves the pre-pink-texture HTML and texture. The live files are the current pastel refinement pending owner review.
+**Saved-version lineage:** `saved-versions/` contains `00`–`10` and `CHECKSUMS.txt`. Version `03` is the canonical earlier liked layout and Custom Blanket Studio reference. Versions `07`–`10` are pre-refinement restore points, not approved liked versions; version `08` also includes the original blanket-7 binary for a complete asset restore, version `09` preserves the pre-pink-texture HTML and texture, and version `10` preserves the page before the pink-and-lemon listing removal. The live files are the current pastel refinement pending owner review.
 
 ---
 
@@ -68,7 +68,7 @@ The authoritative literal values are in [`DESIGN-TOKENS.md`](DESIGN-TOKENS.md). 
 - Use the **supplied styled sofa photograph** at `images/sale-set-1/blanket-7-sale.jpg` — the top-right Blanket 7 image in the first full-range contact sheet. It is **not** the older bed photograph. Current SHA-256: `163b35372eb300e026353461be4cfd88df4b3db6e43b96beffa9fb454ac8aeae`.
 - `images/blanket-7-knit-texture.png` is a 180×180 RGBA, pink-tinted knit crop derived from that same real photograph, with uniform alpha `107/255` (about 42%). It is a background texture, not a fabricated product or a new listing.
 - Both pages use the actual photograph and derived pink texture beneath an ivory/pastel veil whose body gradient runs from `rgba(255,248,250,.48)` to `rgba(255,248,250,.68)`. The hero also has a clearly visible faded copy of the styled photograph behind a pastel gradient. No other product photo may become a page backdrop.
-- All 17 live product photographs were audited against the supplied styled `-sale` versions; blanket 7 was the only mismatch and has been corrected. Do not replace a styled image with its raw/older counterpart.
+- All 17 supplied product photographs were audited against the styled `-sale` versions; blanket 7 was the only mismatch and has been corrected for its existing hero/background/metadata uses. At the owner's request, blanket 7 is removed from Gallery and Range; the Standard Range card uses **“Photo coming soon”** rather than a substitute image. Do not replace a styled image with its raw/older counterpart.
 
 ## 4. Page structure — Design 2, top to bottom
 
@@ -78,8 +78,8 @@ The authoritative literal values are in [`DESIGN-TOKENS.md`](DESIGN-TOKENS.md). 
 4. **`<main id="main">`**, sections in order:
    - **Hero:** editorial two-column layout on desktop — large Georgia headline with an italic pink accent, intro, CTA buttons and trust chips beside the corrected real blanket-7 portrait. Stack cleanly on mobile. The faded photograph/texture backdrop remains visible without covering the logo or harming text contrast.
    - **Collection (`#collection`):** open text columns with emoji, titles and descriptions. **The old two contact-sheet preview boxes are removed**; products remain in the Gallery and Range listings.
-   - **Gallery (`#gallery`):** shared `.toolbar` filter bar, status line and open 17-photo listing. See Section 5.1.
-   - **Range (`#range`):** separate open 11-photo listing with starting prices. Never nest it inside the gallery.
+   - **Gallery (`#gallery`):** shared `.toolbar` filter bar, status line and open 16-photo listing. See Section 5.1.
+   - **Range (`#range`):** separate open 11-card listing with starting prices; 10 cards have real photos and Standard has an honest **“Photo coming soon”** slot. Never nest it inside the gallery.
    - **Pricing (`#pricing`):** sizing/pricing table with a pastel header and hairline rows, not a dark table card.
    - **Process / How it works:** open steps with pastel number circles.
    - **Presentation (`#presentation`):** real `images/packaging-still.jpg` in a contained frame, with a small pastel gift label.
@@ -97,10 +97,10 @@ The authoritative literal values are in [`DESIGN-TOKENS.md`](DESIGN-TOKENS.md). 
 
 > **🚫 No fabricated product photos.** Only show blankets/throws the owner has actually made. Never pad the gallery with AI or placeholder products.
 
-- Heading: **“My Blanket Gallery”**. Lead: “Seventeen real hand-knitted pieces, photographed on their own. Select a photo to see the full stitch detail.”
-- Exactly **17 styled photos**: Set 1 ×7 in `images/sale-set-1/`, Set 2 ×10 in `images/sale-set-2/`.
-- Known mapping: Set 1 = blankets 1–7; Set 2 = seventh baby, tenth throw ×2, ninth belly-time, eleventh throw ×3, crosshatch practice and Creeper blankets ×2. The last two are **Minecraft Creeper**, never “dog” or “sheep” in site copy unless the owner corrects that naming.
-- Blanket 7 must use `images/sale-set-1/blanket-7-sale.jpg`, the corrected styled sofa image. Its hero alt text describes the pink/lemon blanket draped over a cream sofa.
+- Heading: **“My Blanket Gallery”**. Lead: “Sixteen real hand-knitted pieces, photographed on their own. Select a photo to see the full stitch detail.”
+- Exactly **16 styled Gallery photos**: Set 1 blankets 1–6 in `images/sale-set-1/`, plus Set 2 ×10 in `images/sale-set-2/`.
+- Known mapping: Set 1 Gallery = blankets 1–6; Set 2 = seventh baby, tenth throw ×2, ninth belly-time, eleventh throw ×3, crosshatch practice and Creeper blankets ×2. The last two are **Minecraft Creeper**, never “dog” or “sheep” in site copy unless the owner corrects that naming.
+- Blanket 7 must **not** appear in Gallery or Range. Its supplied `images/sale-set-1/blanket-7-sale.jpg` remains only for the existing hero/background/metadata uses, and its hero alt text describes the pink/lemon blanket draped over a cream sofa. The Standard Range card uses **“Photo coming soon”** instead of that image.
 - Filter bar: six filters — All / Pink / Blue / Yellow / Red / Neutral — bold black words, transparent buttons, pink underline on hover/active, no number badges. It uses the same `.toolbar` component as the header.
 - Uniform gallery image display: `width:100%; height:auto; aspect-ratio:4/3; object-fit:cover`. Full uncropped photography opens in the lightbox.
 - Captions are short, accurate and sit directly below the open image frame. “View full photo” is a text affordance, not another boxed card. Hover may zoom the contained image and sweep the shine; caption words stay unchanged.
@@ -111,7 +111,7 @@ The authoritative literal values are in [`DESIGN-TOKENS.md`](DESIGN-TOKENS.md). 
 
 - Click/tap or Enter/Space on a gallery photo (they have `tabindex=0`, `role=button` and descriptive `aria-label`).
 - Large responsive contain viewer, up to 1100px wide and 72vh high, preserving the full photograph. Light ivory background and pastel controls.
-- Close with ×, backdrop click or Escape; previous/next buttons and ArrowLeft/ArrowRight; counter “Photo X of 17”; caption and **“Enquire about this blanket”**.
+- Close with ×, backdrop click or Escape; previous/next buttons and ArrowLeft/ArrowRight; counter “Photo X of 16” for the full Gallery; caption and **“Enquire about this blanket”**.
 - Focus returns to the opening photo; body scroll locks while open; `role="dialog" aria-modal="true"`.
 - Enquire closes the lightbox, sets the Studio's “💗 Enquiring about: …” line and scrolls to `#order`.
 
@@ -168,14 +168,15 @@ Local preview: `python3 -m http.server 8080 --directory /home/user/blankets --bi
 [ ] Motion: contained image zoom + lower-opacity moving photo shine + button shine +
     subtle entrance are present; reduced-motion rules neutralise them.
 [ ] Blur count = 0 on option-b.html and index.html; no backdrop-filter.
-[ ] Gallery = 17 figures; Range = 11 figures; contact-strip preview boxes absent.
-[ ] All 17 live product images match the supplied styled versions; blanket-7
-    SHA-256 is 163b35372eb300e026353461be4cfd88df4b3db6e43b96beffa9fb454ac8aeae.
+[ ] Gallery = 16 figures; Range = 11 cards, including the Standard “Photo coming soon”
+    slot; contact-strip preview boxes absent. Blanket 7 is absent from both listings.
+[ ] All 16 Gallery images match the supplied styled versions; the retained blanket-7
+    hero/background/metadata asset SHA-256 is 163b35372eb300e026353461be4cfd88df4b3db6e43b96beffa9fb454ac8aeae.
 [ ] No filter-count spans; enquiry step boxes centred; logo multiply rule present.
 [ ] All inline scripts pass node --check; JSON-LD parses; visible FAQ count = 8.
 [ ] No duplicate IDs; all referenced local images exist and both pages/images serve 200.
 [ ] Studio markup, prices and JavaScript behaviour are preserved.
-[ ] SHA-256 recorded; saved-version checksums 00–09 pass.
+[ ] SHA-256 recorded; saved-version checksums 00–10 pass.
 [ ] Present the exact rendered file just edited and wait for owner approval before
     saving a new liked version.
 ```
@@ -183,7 +184,7 @@ Local preview: `python3 -m http.server 8080 --directory /home/user/blankets --bi
 ## 10. Known failure modes
 
 1. **Retired dark styling returns:** the old purple gradient, dark cards or heavy borders are not approved by the latest brief. Remove them rather than layering another dark override.
-2. **Wrong blanket-7 asset:** the older bed photograph is not the requested top-right contact-sheet image. Verify the file hash and the rendered hero/gallery/background.
+2. **Wrong blanket-7 asset or listing:** the older bed photograph is not the requested top-right contact-sheet image. Verify the file hash and rendered hero/background, and confirm blanket 7 is absent from Gallery and Range.
 3. **Texture substituted with a fake product:** only the committed crop derived from the real styled blanket-7 photograph is approved for the background texture.
 4. **Preview-box clutter:** do not restore the removed contact-sheet preview boxes; the Gallery and Range are the product listings.
 5. **Inconsistent toolbars:** header and filter must share `.toolbar`, including responsive padding.
@@ -194,14 +195,14 @@ Local preview: `python3 -m http.server 8080 --directory /home/user/blankets --bi
 ## 11. Photo and artwork rules
 
 - Saleable recreations must show exactly the same product; only setting/presentation may change.
-- Use the supplied styled `-sale` versions for the live product images. The current audit mapping is: Set 1 base filenames map to their corresponding `-sale` sources; Set 2 maps `seventh-baby.jpg` → `seventh-baby-blanket-sale.jpg`, `ninth-belly-time.jpg` → `ninth-belly-time-blanket-sale.jpg`, `tenth-throw.jpg` → `tenth-throw-no-border-sale.jpg`, and remove other Set 2 `-sale` suffixes in the live filenames. Keep the corrected `blanket-7-sale.jpg` styled sofa asset.
+- Use the supplied styled `-sale` versions for the live product images. The current audit mapping is: Set 1 base filenames map to their corresponding `-sale` sources; Set 2 maps `seventh-baby.jpg` → `seventh-baby-blanket-sale.jpg`, `ninth-belly-time.jpg` → `ninth-belly-time-blanket-sale.jpg`, `tenth-throw.jpg` → `tenth-throw-no-border-sale.jpg`, and remove other Set 2 `-sale` suffixes in the live filenames. Keep the corrected `blanket-7-sale.jpg` styled sofa asset only for its existing hero/background/metadata uses, never in Gallery or Range.
 - Logo: settled `logo-new-3d.jpg`; do not restore hand/logo variants. Still-life photos use real `packaging-still.jpg`; never restore a missing workshop image or invent one.
 - The derived knit texture is allowed only as a background texture. It must never be presented as another blanket or used to pad the gallery.
 
 ## 12. Handover — how another AI/designer should start
 
 1. Read this guide, `bug-report-self.md`, `DESIGN-TOKENS.md` and `DESIGN-ETHICS.md`.
-2. Open `option-b.html` (Design 2), `index.html` (loading interstitial), `policies.html` and `saved-versions/` (00–09). Work on Design 2 and its loading screen unless the owner says otherwise.
+2. Open `option-b.html` (Design 2), `index.html` (loading interstitial), `policies.html` and `saved-versions/` (00–10). Work on Design 2 and its loading screen unless the owner says otherwise.
 3. Snapshot before editing, make the current named brief, verify with Section 9, present the exact rendered result and a working preview link. Wait for her judgement before saving a liked version.
 4. Keep the theme coherent: pastel pink/ivory, open listings, shared toolbars, real styled photography and derived texture, subtle moving shine, Georgia words, zero blur, preserved Studio and real content.
 
