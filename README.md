@@ -1,1 +1,37 @@
-# blankets
+# Marcy-Lou's Blankets
+
+Hand-knitted chunky blankets & throws, made by bare hands in the UK. This repository holds the website.
+
+## Live site
+- Root: `index.html` (redirects to the current design)
+- Current design (Design 2): **`option-b.html`**
+- Policies: `policies.html`
+
+## Project layout
+```
+index.html            # live root — redirects to option-b.html
+option-b.html         # Design 2 — the working site (single file: HTML + CSS + JS)
+policies.html         # delivery / returns / care / baby-safety
+images/               # logo, packaging still, workshop still
+images/sale-set-1/    # gallery Set 1 (×7, blanket-7 is the site background)
+images/sale-set-2/    # gallery Set 2 (×10)
+saved-versions/       # revert points (00–04) + CHECKSUMS.txt
+website-build-guide.md# Full build & maintenance guide (read before editing)
+bug-report-self.md    # Incident log + binding rules
+```
+
+## How to work on it
+1. Read `website-build-guide.md` and `bug-report-self.md` first.
+2. Snapshot `option-b.html` into `saved-versions/` and record its SHA-256 in `CHECKSUMS.txt` before editing.
+3. Make the one named change. Verify against the Section 9 checklist in the guide.
+4. Present the **rendered** file. Save a new liked version only after approval.
+
+## Local preview
+```
+python3 -m http.server 8080
+# then open http://localhost:8080/option-b.html
+```
+
+## Notes
+- Four images are AI-generated placeholders (the 3 Set-2 photos `seventh-baby`, `tenth-throw`, `tenth-throw-yellow-border`, and `workshop-still`) — swap for real photos when available.
+- Contact: marcyloublankets@gmail.com · UK delivery via Royal Mail tracked · Prices in GBP · Launch year 2027.
