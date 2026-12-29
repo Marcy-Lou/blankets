@@ -26,14 +26,14 @@ Work to the **smallest coherent scope that satisfies the current brief**. Usuall
 - **Zero `blur(`** anywhere on Design 2 or the loading screen. No frosted/translucent blur. Use solid or high-density label backgrounds where needed for readability.
 - **Real-photo backdrop:** use the corrected, supplied styled blanket-7 sofa photograph and its pink-tinted, translucent derived knit texture beneath a light pastel veil (body veil `.48`–`.68`). Do not substitute the older bed photograph or another product image.
 - **Present the rendered file** — the exact file edited, not code and not a look-alike.
-- **Verify before claiming done:** HTML/CSS/JS checks, gallery = 16, range = 11 cards (including the Standard “Photo coming soon” slot), JSON-LD parses, all local assets exist and serve 200, saved-version checksums pass, and the Studio behaviour is preserved.
+- **Verify before claiming done:** HTML/CSS/JS checks, gallery = 16, range = 11 cards (including the Standard “Photo coming soon” slot), hero showcase = an honest “Photo coming soon” slot, JSON-LD parses, all local assets exist and serve 200, saved-version checksums pass, and the Studio behaviour is preserved.
 - **Snapshot before editing** (`saved-versions/` + `CHECKSUMS.txt`); save a new liked version only after she loves it.
 
 ## Current state
-- Gallery shows **16 real sales photos**; Range shows **11 size/category cards**, with 10 real photos and the Standard card marked **“Photo coming soon”**. The pink-and-lemon blanket-7 listing was removed from Gallery and Range at the owner's request; its supplied image remains only in the existing hero/background/metadata uses. All 17 supplied product images were audited against the styled `-sale` versions. The corrected blanket-7 file is the sofa image from the top right of the first contact sheet, SHA-256 `163b35372eb300e026353461be4cfd88df4b3db6e43b96beffa9fb454ac8aeae`.
+- Gallery shows **16 real sales photos**; Range shows **11 size/category cards**, with 10 real photos and the Standard card marked **“Photo coming soon”**. The hero showcase also uses **“Photo coming soon”**. The pink-and-lemon blanket-7 showcase was removed from the hero, Gallery and Range at the owner's request; its supplied image remains only in the existing background/metadata uses. All 17 supplied product images were audited against the styled `-sale` versions. The corrected blanket-7 file is the sofa image from the top right of the first contact sheet, SHA-256 `163b35372eb300e026353461be4cfd88df4b3db6e43b96beffa9fb454ac8aeae`.
 - The unnecessary contact-sheet preview boxes have been removed. Products remain in the Gallery and Range listings.
 - `index.html` is a pastel loading interstitial with animated stitches, a progress line and a manual fallback link; it redirects to `option-b.html` after two seconds.
-- Saved versions are `00`–`10`. Version `03` remains the canonical earlier liked Studio reference. Versions `07`–`10` are pre-refinement restore points, **not liked versions**. The current pastel refinement is pending owner review.
+- Saved versions are `00`–`11`. Version `03` remains the canonical earlier liked Studio reference. Versions `07`–`11` are pre-refinement restore points, **not liked versions**. The current pastel refinement is pending owner review.
 - Branch: **`arena/98786e44-blankets`**. Push only to this branch.
 
 ## Workflow

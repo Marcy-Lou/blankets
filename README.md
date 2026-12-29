@@ -15,9 +15,9 @@ index.html            # pastel loading interstitial — redirects to option-b.ht
 option-b.html         # Design 2 — working site (HTML + CSS + JS)
 policies.html         # delivery / returns / care / baby-safety
 images/               # real logo, packaging still and the corrected blanket-7 knit texture
-images/sale-set-1/    # supplied Set 1 photos; blanket-7-sale.jpg remains for hero/background/metadata
+images/sale-set-1/    # supplied Set 1 photos; blanket-7-sale.jpg remains for background/metadata
 images/sale-set-2/    # gallery Set 2 (×10)
-saved-versions/       # revert points 00–10 + CHECKSUMS.txt; 07–10 are restore points, not liked versions
+saved-versions/       # revert points 00–11 + CHECKSUMS.txt; 07–11 are restore points, not liked versions
 website-build-guide.md# full current build and maintenance guide
 bug-report-self.md    # incident log and binding rules
 DESIGN-TOKENS.md      # current pastel values and component rules
@@ -49,8 +49,8 @@ python3 -m http.server 8080 --directory /home/user/blankets --bind 0.0.0.0
 ```
 
 ## Notes
-- **Only real, supplied photos are shown.** The Gallery displays **16 real sales photos** (Set 1 ×6 + Set 2 ×10). The pink-and-lemon blanket-7 listing was removed at the owner's request; its supplied image remains outside Gallery/Range for the existing hero/background/metadata uses. The Standard Range card says **“Photo coming soon”**. Never add AI-generated or fabricated product photos. The derived background texture is not a product listing.
-- All 17 supplied product images were audited against the styled `-sale` versions. Blanket 7 was the only mismatch and is retained outside Gallery/Range for the owner-approved existing uses.
+- **Only real, supplied photos are shown.** The Gallery displays **16 real sales photos** (Set 1 ×6 + Set 2 ×10). The pink-and-lemon blanket-7 showcase was removed from the hero, Gallery and Range at the owner's request; its supplied image remains only in the existing background/metadata uses. The hero and Standard Range card say **“Photo coming soon”**. Never add AI-generated or fabricated product photos. The derived background texture is not a product listing.
+- All 17 supplied product images were audited against the styled `-sale` versions. Blanket 7 was the only mismatch and is retained only for the owner-approved background/metadata uses.
 - `index.html` has animated stitches, a progress line and a manual link to the site. It redirects after two seconds and respects reduced-motion preferences.
 - The Custom Blanket Studio remains available for live estimates and email enquiries.
 - Contact: marcyloublankets@gmail.com · UK delivery via Royal Mail tracked · Prices in GBP · Launch year 2027.

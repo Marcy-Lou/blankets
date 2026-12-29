@@ -43,7 +43,7 @@ The values below are non-negotiable. Each is attributed to a recognised source s
 
 ## 3. How the ethics show up in this site (non-exhaustive)
 
-- **Honesty:** gallery = only real makes; product photographs appear in honest content frames and only the owner-requested styled real blanket 7 is used as a faded page backdrop/texture source. The removed pink-and-lemon Gallery/Range imagery is not replaced with a fake product; Standard Range says **“Photo coming soon”**. Never use a fake product; copy says "hand-knitted by hand", never "bespoke".
+- **Honesty:** gallery = only real makes; product photographs appear in honest content frames and only the owner-requested styled real blanket 7 is used as a faded page backdrop/texture source. The removed pink-and-lemon hero/Gallery/Range imagery is not replaced with a fake product; the hero and Standard Range say **“Photo coming soon”**. Never use a fake product; copy says "hand-knitted by hand", never "bespoke".
 - **Restraint:** pastel pink/ivory surfaces, open listings, identical header/filter toolbars, zero `blur(`, the real blanket-7 backdrop and pink-tinted translucent derived texture, and refined reduced-motion-safe entrance/hover/lower-opacity-shine interactions. The latest owner brief supersedes the earlier dark signature-pink treatment.
 - **Usability:** skip link, scrollspy nav, scroll-progress bar, back-to-top, lightbox with keyboard + focus return.
 - **Accessibility:** semantic landmarks, labelled controls, `aria-pressed` filters, `role="dialog"` lightbox, visible focus rings, reduced-motion.
