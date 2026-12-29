@@ -44,6 +44,7 @@ The values below are non-negotiable. Each is attributed to a recognised source s
 ## 3. How the ethics show up in this site (non-exhaustive)
 
 - **Honesty:** gallery = only real makes; product photographs appear in honest content frames and the supplied styled real blanket 7 remains the faded page backdrop/texture source. The owner-approved blanket-7 cream-room presentation is based on that supplied photograph, preserves the product, and is used only in the hero and Standard Range; it is not a new product design or a fake Gallery listing. Never use a fake product; copy says "hand-knitted by hand", never "bespoke".
+- **Decorative artwork:** the Presentation yarn-basket image is decorative only and is not represented as a blanket or owner-made product; the About section retains the supplied packaging photograph.
 - **Restraint:** pastel pink/ivory surfaces, open listings, identical header/filter toolbars, zero `blur(`, the real blanket-7 backdrop and pink-tinted translucent derived texture, and refined reduced-motion-safe entrance/hover/lower-opacity-shine interactions. The latest owner brief supersedes the earlier dark signature-pink treatment.
 - **Usability:** skip link, scrollspy nav, scroll-progress bar, back-to-top, lightbox with keyboard + focus return.
 - **Accessibility:** semantic landmarks, labelled controls, `aria-pressed` filters, `role="dialog"` lightbox, visible focus rings, reduced-motion.

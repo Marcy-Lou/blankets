@@ -17,7 +17,7 @@ policies.html         # delivery / returns / care / baby-safety
 images/               # real logo, packaging still and the corrected blanket-7 knit texture
 images/sale-set-1/    # supplied Set 1 photos; blanket-7-sale.jpg remains for background/metadata
 images/sale-set-2/    # gallery Set 2 (×10)
-saved-versions/       # revert points 00–13 + CHECKSUMS.txt; 07–13 are restore points, not liked versions
+saved-versions/       # revert points 00–14 + CHECKSUMS.txt; 07–14 are restore points, not liked versions
 website-build-guide.md# full current build and maintenance guide
 bug-report-self.md    # incident log and binding rules
 DESIGN-TOKENS.md      # current pastel values and component rules
@@ -50,6 +50,7 @@ python3 -m http.server 8080 --directory /home/user/blankets --bind 0.0.0.0
 
 ## Notes
 - **Real supplied photos and the owner-approved blanket-7 presentation:** the Gallery displays **16 real sales photos** (Set 1 ×6 + Set 2 ×10). The owner-approved cream-room presentation based on the supplied blanket-7 photograph appears in the hero and Standard Range card; blanket 7 remains absent from the Gallery. Never add new fabricated product photos. The derived background texture is not a product listing. Gallery photos have visible “Expand photo” controls with direct-image fallback.
+- The Presentation section uses the owner-requested decorative pink-yarn-in-a-wicker-basket image (`images/pink-yarn-wicker-basket.jpg`), not a product listing; About retains `images/packaging-still.jpg`.
 - All 17 supplied product images were audited against the styled `-sale` versions. Blanket 7 was the only mismatch; its supplied styled image remains for background/metadata uses, and the approved cream-room presentation is limited to the hero and Standard Range.
 - `index.html` has animated stitches, a progress line and a manual link to the site. It redirects after two seconds and respects reduced-motion preferences.
 - The Custom Blanket Studio remains available for live estimates and email enquiries.

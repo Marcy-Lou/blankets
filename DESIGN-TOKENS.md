@@ -54,6 +54,7 @@ Hover uses the reversed pastel gradient, a restrained 2px lift and a soft moving
 ## 4. Open listings, frames and picture motion
 - Gallery, Range, Collection, Process, Delivery and Studio content use **open listings with hairline separators and whitespace**. Do not put every item in a bordered, shadowed, dark rounded card.
 - Photography sits in `.photo-frame` (`overflow:hidden`, 20px radius); hero uses 24px and Presentation/About use 22px. The frame contains the image zoom and shine so captions never overlap.
+- Presentation uses the owner-requested decorative `images/pink-yarn-wicker-basket.jpg` with a matching yarn caption; it is not a product listing. About retains `images/packaging-still.jpg`.
 - On precise pointers, gallery/range/hero/Presentation/About images may scale to `scale(1.035)`. Open text steps may lift `3px`; there is no heavy card lift or shadow.
 - `.photo-frame::after` and `.hero-inset::after` provide a diagonal white/pink moving shine on hover with lower-opacity highlights: white `.42` and pink `.22`. Buttons have their own soft shine sweep. Motion must be subtle, classy and reduced-motion safe.
 - The hero and Standard Range card use the owner-approved blanket-7 cream-room image at `images/blanket-7-cream-room.jpg`. The hero image retains the existing responsive heights of 570px / 500px / 520px / 430px and contained zoom/shine; the Standard Range image uses the same 4:3 open-listing treatment as the other Range photos. This is a presentation edit based on the supplied blanket-7 photograph, not a new product design.
