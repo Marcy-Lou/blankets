@@ -22,9 +22,9 @@ Work to the **smallest coherent scope that satisfies the current brief**. Usuall
 - **The word “bespoke” is banned.** Say **“Custom orders”**.
 - **Current pastel direction:** use ivory and pastel pink surfaces, pink borders and pink controls. Do not restore dark purple backgrounds, purple round borders, dark rounded product cards or heavy boxed listings. The latest owner brief supersedes the earlier dark signature-pink treatment.
 - **Open, elegant listings:** use whitespace and hairline separators rather than a box around every product/step. Keep the shared `.toolbar` treatment identical on the header and gallery filter bar.
-- **Refined motion:** include a subtle entrance, contained photo zoom and a moving white/pink shine on photography and buttons. Keep it classy and restrained; no pointer-follow tilt, cursor glow or scroll-reveal modules. Honour `prefers-reduced-motion`.
+- **Refined motion:** include a subtle entrance, contained photo zoom and a restrained, lower-opacity white/pink shine on photography and buttons. Keep it classy and restrained; no pointer-follow tilt, cursor glow or scroll-reveal modules. Honour `prefers-reduced-motion`.
 - **Zero `blur(`** anywhere on Design 2 or the loading screen. No frosted/translucent blur. Use solid or high-density label backgrounds where needed for readability.
-- **Real-photo backdrop:** use the corrected, supplied styled blanket-7 sofa photograph and its derived knit texture beneath the pastel veil. Do not substitute the older bed photograph or another product image.
+- **Real-photo backdrop:** use the corrected, supplied styled blanket-7 sofa photograph and its pink-tinted, translucent derived knit texture beneath a light pastel veil (body veil `.48`–`.68`). Do not substitute the older bed photograph or another product image.
 - **Present the rendered file** — the exact file edited, not code and not a look-alike.
 - **Verify before claiming done:** HTML/CSS/JS checks, gallery = 17, range = 11, JSON-LD parses, all local assets exist and serve 200, saved-version checksums pass, and the Studio behaviour is preserved.
 - **Snapshot before editing** (`saved-versions/` + `CHECKSUMS.txt`); save a new liked version only after she loves it.
@@ -33,7 +33,7 @@ Work to the **smallest coherent scope that satisfies the current brief**. Usuall
 - Gallery shows **17 real sales photos**; Range shows **11 real photo listings**. All 17 live product images were audited against the supplied styled `-sale` versions. The corrected blanket-7 file is the sofa image from the top right of the first contact sheet, SHA-256 `163b35372eb300e026353461be4cfd88df4b3db6e43b96beffa9fb454ac8aeae`.
 - The unnecessary contact-sheet preview boxes have been removed. Products remain in the Gallery and Range listings.
 - `index.html` is a pastel loading interstitial with animated stitches, a progress line and a manual fallback link; it redirects to `option-b.html` after two seconds.
-- Saved versions are `00`–`08`. Version `03` remains the canonical earlier liked Studio reference. Versions `07` and `08` are pre-refinement restore points, **not liked versions**. The current pastel refinement is pending owner review.
+- Saved versions are `00`–`09`. Version `03` remains the canonical earlier liked Studio reference. Versions `07`–`09` are pre-refinement restore points, **not liked versions**. The current pastel refinement is pending owner review.
 - Branch: **`arena/98786e44-blankets`**. Push only to this branch.
 
 ## Workflow

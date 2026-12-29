@@ -49,24 +49,24 @@ border:1px solid rgba(168,79,112,.28);
 border-radius:999px;
 box-shadow:0 8px 20px rgba(190,120,145,.14);
 ```
-Hover uses the reversed pastel gradient, a restrained 2px lift and a soft moving shine behind the label. The shine is translucent white/pink, never a dark overlay. Keep the email address `marcyloublankets@gmail.com`.
+Hover uses the reversed pastel gradient, a restrained 2px lift and a soft moving shine behind the label. The button shine highlight is `rgba(255,255,255,.42)`, deliberately lower-opacity than the previous `.65`; it is translucent white/pink, never a dark overlay. Keep the email address `marcyloublankets@gmail.com`.
 
 ## 4. Open listings, frames and picture motion
 - Gallery, Range, Collection, Process, Delivery and Studio content use **open listings with hairline separators and whitespace**. Do not put every item in a bordered, shadowed, dark rounded card.
 - Photography sits in `.photo-frame` (`overflow:hidden`, 20px radius); hero uses 24px and Presentation/About use 22px. The frame contains the image zoom and shine so captions never overlap.
 - On precise pointers, gallery/range/hero/Presentation/About images may scale to `scale(1.035)`. Open text steps may lift `3px`; there is no heavy card lift or shadow.
-- `.photo-frame::after` and `.hero-inset::after` provide a diagonal white/pink moving shine on hover. Buttons have their own soft shine sweep. Motion must be subtle, classy and reduced-motion safe.
+- `.photo-frame::after` and `.hero-inset::after` provide a diagonal white/pink moving shine on hover with lower-opacity highlights: white `.42` and pink `.22`. Buttons have their own soft shine sweep. Motion must be subtle, classy and reduced-motion safe.
 - The lightbox photograph may remain still for inspection; its controls use the same pastel palette.
 
 ## 5. Real-photo background and derived knit texture
 - The main page and loading screen use the **supplied styled sofa photograph** at `images/sale-set-1/blanket-7-sale.jpg`, SHA-256 `163b35372eb300e026353461be4cfd88df4b3db6e43b96beffa9fb454ac8aeae`. This is the top-right Blanket 7 image in the first full-range contact sheet, not the older bed photograph.
-- `images/blanket-7-knit-texture.png` is a small, softened, translucent crop derived from that same real photograph. It is a texture, not a fabricated product. Use it with the actual photograph beneath an ivory/pastel veil; do not replace either with an AI image.
-- The hero also has a clearly visible faded copy of the styled blanket-7 photograph behind a pastel gradient. The body retains the photograph and texture beneath its veil. No other product photo may become a page backdrop.
+- `images/blanket-7-knit-texture.png` is a 180×180 RGBA, pink-tinted knit crop derived from that same real photograph, with uniform alpha `107/255` (about 42%). It is a texture, not a fabricated product. Use it with the actual photograph beneath an ivory/pastel veil; do not replace either with an AI image.
+- The hero also has a clearly visible faded copy of the styled blanket-7 photograph behind a pastel gradient. Both pages retain the photograph and pink texture beneath a lighter body veil: `linear-gradient(180deg,rgba(255,248,250,.48),rgba(255,248,250,.68))`. No other product photo may become a page backdrop.
 - All 17 live product photographs were audited against the supplied styled `-sale` versions; blanket 7 was the only mismatch and has been corrected. Never use a raw/older version when the styled version is requested.
 
 ## 6. Motion and zero-blur standard
 - No `blur(` anywhere in `option-b.html` or `index.html`; no `backdrop-filter` frost.
-- Use the subtle hero entrance, contained image zoom, moving photo shine, button shine and loading stitches/progress line. Avoid pointer-follow tilt, cursor glow and scroll-reveal modules.
+- Use the subtle hero entrance, contained image zoom, lower-opacity moving photo shine, button shine and loading stitches/progress line. Avoid pointer-follow tilt, cursor glow and scroll-reveal modules.
 - `prefers-reduced-motion` must disable animation, hide the shine sweep and neutralise hover/focus transforms.
 
 ## 7. Logo and chrome

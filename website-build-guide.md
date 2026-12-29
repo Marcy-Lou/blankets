@@ -4,7 +4,7 @@
 
 **Current owner brief — 2026-12-29:** a light, pastel-pink, Apple-esque shopping experience with elegant open listings, shared toolbars, subtle entrance/hover motion, moving shine, and a clearly present real blanket-7 photograph/texture in the background. This brief supersedes the earlier dark purple framing, heavy card treatment and static-picture rules. The previous files are preserved as restore points, not as instructions to restore those retired styles.
 
-**Saved-version lineage:** `saved-versions/` contains `00`–`08` and `CHECKSUMS.txt`. Version `03` is the canonical earlier liked layout and Custom Blanket Studio reference. Versions `07` and `08` are pre-refinement restore points, not approved liked versions; version `08` also includes the original blanket-7 binary for a complete asset restore. The live files are the current pastel refinement pending owner review.
+**Saved-version lineage:** `saved-versions/` contains `00`–`09` and `CHECKSUMS.txt`. Version `03` is the canonical earlier liked layout and Custom Blanket Studio reference. Versions `07`–`09` are pre-refinement restore points, not approved liked versions; version `08` also includes the original blanket-7 binary for a complete asset restore, and version `09` preserves the pre-pink-texture HTML and texture. The live files are the current pastel refinement pending owner review.
 
 ---
 
@@ -51,7 +51,7 @@ The authoritative literal values are in [`DESIGN-TOKENS.md`](DESIGN-TOKENS.md). 
 ### 3.2 Buttons and chrome
 
 - Resting button gradient: `linear-gradient(135deg,#f9d4e1,#f2b3c9 55%,#eda0ba)`, black text, 1px pastel-pink border, pill shape and a soft shadow.
-- Hover: reversed pastel gradient, a restrained 2px lift and a soft moving white/pink shine behind the label. Never use a dark overlay or purple button.
+- Hover: reversed pastel gradient, a restrained 2px lift and a soft moving white/pink shine behind the label. The button highlight is deliberately lower-opacity (`rgba(255,255,255,.42)`); never use a dark overlay or purple button.
 - Scroll progress, back-to-top, navigation/filter underlines, lightbox controls and toast use the same pastel family.
 - The lightbox is a light ivory viewer, not a dark purple overlay. Its photograph may remain still for inspection.
 
@@ -59,15 +59,15 @@ The authoritative literal values are in [`DESIGN-TOKENS.md`](DESIGN-TOKENS.md). 
 
 - Gallery/range images sit in `.photo-frame` with `overflow:hidden` and a 20px radius. Hero uses 24px; Presentation/About use 22px. The frame contains zoom and shine so captions never overlap.
 - On precise pointers, gallery/range/hero/Presentation/About images may scale to **`scale(1.035)`**. Open text steps may lift **3px**; do not add heavy card shadows or dark boxes.
-- `.photo-frame::after` and `.hero-inset::after` provide a diagonal white/pink **moving shine** on hover. Buttons have their own soft shine sweep. The hero also has a subtle entrance animation.
+- `.photo-frame::after` and `.hero-inset::after` provide a diagonal white/pink **moving shine** on hover, using restrained highlights of `rgba(255,255,255,.42)` and `rgba(255,221,235,.22)`. Buttons have their own softer shine sweep. The hero also has a subtle entrance animation.
 - Avoid pointer-follow tilt, cursor glow and scroll-reveal modules. `prefers-reduced-motion` must disable animation, hide the shine sweep and neutralise hover/focus transforms.
 - **Zero `blur(`** anywhere in `option-b.html` or `index.html`; no `backdrop-filter` frost. Captions and labels remain crisp.
 
 ### 3.4 Real-photo background and knit texture
 
 - Use the **supplied styled sofa photograph** at `images/sale-set-1/blanket-7-sale.jpg` — the top-right Blanket 7 image in the first full-range contact sheet. It is **not** the older bed photograph. Current SHA-256: `163b35372eb300e026353461be4cfd88df4b3db6e43b96beffa9fb454ac8aeae`.
-- `images/blanket-7-knit-texture.png` is a small, softened, translucent crop derived from that same real photograph. It is a background texture, not a fabricated product or a new listing.
-- The body uses the actual photograph and derived texture beneath an ivory/pastel veil. The hero also has a clearly visible faded copy of the styled photograph behind a pastel gradient. No other product photo may become a page backdrop.
+- `images/blanket-7-knit-texture.png` is a 180×180 RGBA, pink-tinted knit crop derived from that same real photograph, with uniform alpha `107/255` (about 42%). It is a background texture, not a fabricated product or a new listing.
+- Both pages use the actual photograph and derived pink texture beneath an ivory/pastel veil whose body gradient runs from `rgba(255,248,250,.48)` to `rgba(255,248,250,.68)`. The hero also has a clearly visible faded copy of the styled photograph behind a pastel gradient. No other product photo may become a page backdrop.
 - All 17 live product photographs were audited against the supplied styled `-sale` versions; blanket 7 was the only mismatch and has been corrected. Do not replace a styled image with its raw/older counterpart.
 
 ## 4. Page structure — Design 2, top to bottom
@@ -163,10 +163,10 @@ Local preview: `python3 -m http.server 8080 --directory /home/user/blankets --bi
 [ ] Shared toolbars: header-inner and filter-bar both use .toolbar with the same
     background, border, radius, padding, minimum height and shadow.
 [ ] Real background: option-b.html and index.html reference the corrected styled
-    blanket-7 sofa image and images/blanket-7-knit-texture.png; the hero has a
-    visible faded photo treatment. No substitute product backdrop.
-[ ] Motion: contained image zoom + moving photo shine + button shine + subtle
-    entrance are present; reduced-motion rules neutralise them.
+    blanket-7 sofa image and the pink-tinted translucent images/blanket-7-knit-texture.png;
+    the hero has a visible faded photo treatment. No substitute product backdrop.
+[ ] Motion: contained image zoom + lower-opacity moving photo shine + button shine +
+    subtle entrance are present; reduced-motion rules neutralise them.
 [ ] Blur count = 0 on option-b.html and index.html; no backdrop-filter.
 [ ] Gallery = 17 figures; Range = 11 figures; contact-strip preview boxes absent.
 [ ] All 17 live product images match the supplied styled versions; blanket-7
@@ -175,7 +175,7 @@ Local preview: `python3 -m http.server 8080 --directory /home/user/blankets --bi
 [ ] All inline scripts pass node --check; JSON-LD parses; visible FAQ count = 8.
 [ ] No duplicate IDs; all referenced local images exist and both pages/images serve 200.
 [ ] Studio markup, prices and JavaScript behaviour are preserved.
-[ ] SHA-256 recorded; saved-version checksums 00–08 pass.
+[ ] SHA-256 recorded; saved-version checksums 00–09 pass.
 [ ] Present the exact rendered file just edited and wait for owner approval before
     saving a new liked version.
 ```
@@ -201,7 +201,7 @@ Local preview: `python3 -m http.server 8080 --directory /home/user/blankets --bi
 ## 12. Handover — how another AI/designer should start
 
 1. Read this guide, `bug-report-self.md`, `DESIGN-TOKENS.md` and `DESIGN-ETHICS.md`.
-2. Open `option-b.html` (Design 2), `index.html` (loading interstitial), `policies.html` and `saved-versions/` (00–08). Work on Design 2 and its loading screen unless the owner says otherwise.
+2. Open `option-b.html` (Design 2), `index.html` (loading interstitial), `policies.html` and `saved-versions/` (00–09). Work on Design 2 and its loading screen unless the owner says otherwise.
 3. Snapshot before editing, make the current named brief, verify with Section 9, present the exact rendered result and a working preview link. Wait for her judgement before saving a liked version.
 4. Keep the theme coherent: pastel pink/ivory, open listings, shared toolbars, real styled photography and derived texture, subtle moving shine, Georgia words, zero blur, preserved Studio and real content.
 

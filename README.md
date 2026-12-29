@@ -17,7 +17,7 @@ policies.html         # delivery / returns / care / baby-safety
 images/               # real logo, packaging still and the corrected blanket-7 knit texture
 images/sale-set-1/    # gallery Set 1 (×7; blanket-7-sale.jpg is the styled sofa image)
 images/sale-set-2/    # gallery Set 2 (×10)
-saved-versions/       # revert points 00–08 + CHECKSUMS.txt; 07/08 are restore points, not liked versions
+saved-versions/       # revert points 00–09 + CHECKSUMS.txt; 07–09 are restore points, not liked versions
 website-build-guide.md# full current build and maintenance guide
 bug-report-self.md    # incident log and binding rules
 DESIGN-TOKENS.md      # current pastel values and component rules
@@ -25,9 +25,9 @@ DESIGN-ETHICS.md      # competency bar and design-ethics charter
 ```
 
 ## Current design direction
-The latest owner brief is a **pastel-pink, Apple-esque shopping experience**: ivory/blush surfaces, open listings rather than heavy boxes, one shared toolbar treatment, subtle entrance/hover motion and a moving white/pink shine. Dark purple backgrounds, purple round borders and dark rounded product cards are retired.
+The latest owner brief is a **pastel-pink, Apple-esque shopping experience**: ivory/blush surfaces, open listings rather than heavy boxes, one shared toolbar treatment, subtle entrance/hover motion and a restrained moving white/pink shine. Dark purple backgrounds, purple round borders and dark rounded product cards are retired.
 
-The main page and loading screen use the **corrected supplied styled blanket-7 sofa photograph** and a small knit texture derived from that same real photograph. The unnecessary contact-sheet preview boxes have been removed; products remain in the Gallery and Range listings.
+The main page and loading screen use the **corrected supplied styled blanket-7 sofa photograph** and a small, pink-tinted translucent knit texture derived from that same real photograph beneath a light pastel veil. The unnecessary contact-sheet preview boxes have been removed; products remain in the Gallery and Range listings.
 
 ## How to work on it
 1. Read `website-build-guide.md`, `bug-report-self.md` and `DESIGN-TOKENS.md` first.
