@@ -4,7 +4,7 @@
 
 **Current owner brief — 2026-12-29:** a light, pastel-pink, Apple-esque shopping experience with elegant open listings, shared toolbars, subtle entrance/hover motion, moving shine, and a clearly present real blanket-7 photograph/texture in the background. This brief supersedes the earlier dark purple framing, heavy card treatment and static-picture rules. The previous files are preserved as restore points, not as instructions to restore those retired styles.
 
-**Saved-version lineage:** `saved-versions/` contains `00`–`15` and `CHECKSUMS.txt`. Version `03` is the canonical earlier liked layout and Custom Blanket Studio reference. Versions `07`–`15` are pre-refinement restore points, not approved liked versions; version `08` also includes the original blanket-7 binary for a complete asset restore, version `09` preserves the pre-pink-texture HTML and texture, version `10` preserves the page before the pink-and-lemon listing removal, and version `11` preserves the page before the hero showcase removal; version `12` preserves the page before visible Gallery Expand controls and direct-image fallback links were added; version `13` preserves the page before the owner-approved blanket-7 hero/Standard Range images and How It Works icon change; version `14` preserves the page before the owner-requested Presentation yarn-basket image; version `15` preserves the page before the owner-approved chunky-yarn Presentation image. The live files are the current pastel refinement pending owner review.
+**Saved-version lineage:** `saved-versions/` contains `00`–`16` and `CHECKSUMS.txt`. Version `03` is the canonical earlier liked layout and Custom Blanket Studio reference. Versions `07`–`16` are pre-refinement restore points, not approved liked versions; version `08` also includes the original blanket-7 binary for a complete asset restore, version `09` preserves the pre-pink-texture HTML and texture, version `10` preserves the page before the pink-and-lemon listing removal, and version `11` preserves the page before the hero showcase removal; version `12` preserves the page before visible Gallery Expand controls and direct-image fallback links were added; version `13` preserves the page before the owner-approved blanket-7 hero/Standard Range images and How It Works icon change; version `14` preserves the page before the owner-requested Presentation yarn-basket image; version `15` preserves the page before the owner-approved chunky-yarn Presentation image; version `16` preserves the page before the Range thread icon was replaced with the hand-knitting yarn icon. The live files are the current pastel refinement pending owner review.
 
 ---
 
@@ -178,7 +178,7 @@ Local preview: `python3 -m http.server 8080 --directory /home/user/blankets --bi
 [ ] All inline scripts pass node --check; JSON-LD parses; visible FAQ count = 8.
 [ ] No duplicate IDs; all referenced local images exist and both pages/images serve 200.
 [ ] Studio markup, prices and JavaScript behaviour are preserved.
-[ ] SHA-256 recorded; saved-version checksums 00–15 pass.
+[ ] SHA-256 recorded; saved-version checksums 00–16 pass.
 [ ] Present the exact rendered file just edited and wait for owner approval before
     saving a new liked version.
 ```
@@ -205,7 +205,7 @@ Local preview: `python3 -m http.server 8080 --directory /home/user/blankets --bi
 ## 12. Handover — how another AI/designer should start
 
 1. Read this guide, `bug-report-self.md`, `DESIGN-TOKENS.md` and `DESIGN-ETHICS.md`.
-2. Open `option-b.html` (Design 2), `index.html` (loading interstitial), `policies.html` and `saved-versions/` (00–15). Work on Design 2 and its loading screen unless the owner says otherwise.
+2. Open `option-b.html` (Design 2), `index.html` (loading interstitial), `policies.html` and `saved-versions/` (00–16). Work on Design 2 and its loading screen unless the owner says otherwise.
 3. Snapshot before editing, make the current named brief, verify with Section 9, present the exact rendered result and a working preview link. Wait for her judgement before saving a liked version.
 4. Keep the theme coherent: pastel pink/ivory, open listings, shared toolbars, real styled photography and derived texture, subtle moving shine, Georgia words, zero blur, preserved Studio and real content.
 

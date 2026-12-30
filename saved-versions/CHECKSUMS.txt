@@ -19,3 +19,4 @@ d42dbd5a822fe979165c4ce824f5220b1037a28bae8dc96a5c0cc6ef9930a2ab  12-option-b-be
 2c068bc0f22d4c97aa396b29f942510e30489e4b34ad9e190db7c4c24b66156c  13-option-b-before-yellow-blanket-and-knitting-icon.html
 959db42197ae565352078691d9955a6db4efb94ce3b50a31ca3abc19aadfea5f  14-option-b-before-yarn-basket-presentation.html
 644dc3eabb8ac21059416011d192dbeb7f27eee0fc1dd021f653fa46a4b7394a  15-option-b-before-chunky-yarn-presentation.html
+2da7b83197e536077c17b26f8c90b5ce7f0cf67d427a6f1adaaf299461c3c76c  16-option-b-before-range-hand-knitting-icon.html
