@@ -22,6 +22,8 @@ To go back to any version, tell the assistant: “restore saved version NN” �
 - 16 — Design 2 immediately before replacing the Range thread icon with the hand-knitting yarn icon (restore point, not a liked version)
 - 17 — Design 2 immediately before replacing the reused Range yarn emoji with a decorative purple yarn icon (restore point, not a liked version)
 
+- 18 — Design 2 immediately before the owner-approved replacement with the uploaded full-site version (restore point, not a liked version).
+
 Version 03 remains the canonical reference for the earlier liked layout. The live `../option-b.html` is the current pastel/open-listing refinement with a translucent pink-tinted knit texture derived from the supplied real photograph, shared toolbars and subtler moving-shine motion. Blanket 7 remains absent from the Gallery. The owner-approved cream-room presentation based on the supplied photograph is used in the hero and Standard Range; its supplied image also remains in the existing background/metadata uses. The Presentation section uses the owner-approved decorative chunky-yarn image; About retains the packaging photograph. Do not overwrite any saved version.
 
 The Custom Blanket Studio layout in version 03 is loved by the user: preserve its layout, prices and behaviour unless she explicitly approves a change.
