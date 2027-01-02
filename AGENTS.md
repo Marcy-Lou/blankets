@@ -34,7 +34,7 @@ Work to the **smallest coherent scope that satisfies the current brief**. Usuall
 - The unnecessary contact-sheet preview boxes have been removed. Products remain in the Gallery and Range listings.
 - Presentation uses the owner-requested decorative chunky-pink-yarn-in-a-wicker-basket image (`images/pink-chunky-yarn-wicker-basket.jpg`), not a product listing; About retains `images/packaging-still.jpg`.
 - `index.html` is a pastel loading interstitial with animated stitches, a progress line and a manual fallback link; it redirects to `option-b.html` after two seconds.
-- Saved versions are `00`–`15`. Version `03` remains the canonical earlier liked Studio reference. Versions `07`–`15` are pre-refinement restore points, **not liked versions**. The current pastel refinement is pending owner review.
+- Saved versions are `00`–`17`. Version `03` remains the canonical earlier liked Studio reference. Versions `07`–`17` are pre-refinement restore points, **not liked versions**. The current pastel refinement is pending owner review.
 - Branch: **`arena/98786e44-blankets`**. Push only to this branch.
 
 ## Workflow

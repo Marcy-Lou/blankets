@@ -17,7 +17,7 @@ policies.html         # delivery / returns / care / baby-safety
 images/               # real logo, packaging still and the corrected blanket-7 knit texture
 images/sale-set-1/    # supplied Set 1 photos; blanket-7-sale.jpg remains for background/metadata
 images/sale-set-2/    # gallery Set 2 (×10)
-saved-versions/       # revert points 00–15 + CHECKSUMS.txt; 07–15 are restore points, not liked versions
+saved-versions/       # revert points 00–17 + CHECKSUMS.txt; 07–17 are restore points, not liked versions
 website-build-guide.md# full current build and maintenance guide
 bug-report-self.md    # incident log and binding rules
 DESIGN-TOKENS.md      # current pastel values and component rules

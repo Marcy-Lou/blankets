@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <clipPath id="yarn-ball">
+      <circle cx="30" cy="29" r="21"/>
+    </clipPath>
+  </defs>
+  <circle cx="30" cy="29" r="21" fill="#b782c9"/>
+  <g clip-path="url(#yarn-ball)" fill="none" stroke="#714588" stroke-width="2.4" stroke-linecap="round">
+    <path d="M8 20c13-9 31-6 43 5"/>
+    <path d="M7 29c14-10 34-6 45 7"/>
+    <path d="M9 39c14-9 32-5 42 6"/>
+    <path d="M18 8c-4 13 1 29 13 41"/>
+    <path d="M29 7c-5 14-1 31 11 43"/>
+    <path d="M40 10c-7 13-5 28 5 39"/>
+  </g>
+  <path d="M46 43c8 1 13 6 13 13" fill="none" stroke="#714588" stroke-width="2.4" stroke-linecap="round"/>
+  <path d="M12 18c8-5 18-5 26 0" fill="none" stroke="#d7b3e2" stroke-width="1.6" stroke-linecap="round"/>
+</svg>
